@@ -7,11 +7,24 @@
   <meta name="description" content="Track your Alkabar Oasis shipment using your job number or container reference.">
   <title>Track a Shipment | ALKABAR OASIS INVESTMENT LTD</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>try { if (localStorage.getItem('alkabar_theme') === 'light') document.documentElement.classList.add('theme-light'); } catch {}</script>
   <style>
     html { scroll-behavior: smooth; }
     body { background: #0a192f; }
     .timeline-item:not(:last-child)::after { content: ""; position: absolute; left: 1.125rem; top: 2.5rem; height: calc(100% - .5rem); width: 2px; background: #334155; }
     .timeline-item.complete:not(:last-child)::after { background: #facc15; }
+    html.theme-light body { background: #f8fafc; color: #0f172a; }
+    html.theme-light header { background: rgba(255,255,255,.96); border-color: #e2e8f0; }
+    html.theme-light header a:last-child { border-color: #cbd5e1; color: #334155; }
+    html.theme-light main p.text-slate-300, html.theme-light main label { color: #334155; }
+    html.theme-light main form, html.theme-light #tracking-result > div { border-color: #e2e8f0; background: #fff; }
+    html.theme-light main input { border-color: #cbd5e1; background: #f8fafc; color: #0f172a; }
+    html.theme-light #job-number { color: #a16207; }
+    html.theme-light #tracking-result .text-white { color: #0f172a; }
+    html.theme-light #tracking-result .text-slate-400 { color: #64748b; }
+    html.theme-light .timeline-item:not(:last-child)::after { background: #cbd5e1; }
+    html.theme-light footer { border-color: #e2e8f0; color: #64748b; }
+    html.theme-light [data-theme-toggle] { border-color: #cbd5e1; background: #fff; color: #0f172a; }
   </style>
 </head>
 <body class="min-h-screen text-slate-100 antialiased">
@@ -57,14 +70,32 @@
   </main>
 
   <footer class="mt-12 border-t border-white/10 px-5 py-6 text-center text-xs text-slate-500">© <span id="year"></span> ALKABAR OASIS INVESTMENT LTD</footer>
+  <button type="button" data-theme-toggle class="fixed bottom-4 left-4 z-[55] inline-flex min-h-10 items-center gap-2 rounded-full border border-white/20 bg-[#0a192f]/90 px-4 text-xs font-bold text-white shadow-lg backdrop-blur" aria-label="Switch to light mode"><span data-theme-icon aria-hidden="true">☼</span><span data-theme-label>Light mode</span></button>
 
   <script>
+    function fetchWithTimeout(url, options = {}, timeoutMs = 15000) {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), timeoutMs);
+      return fetch(url, { ...options, signal: controller.signal }).finally(() => clearTimeout(timeout));
+    }
     const milestones = ['Docs Received', 'Customs', 'Released', 'Dispatched', 'Delivered', 'Completed'];
     const form = document.getElementById('track-form');
     const button = document.getElementById('track-button');
     const errorBox = document.getElementById('track-error');
     const resultBox = document.getElementById('tracking-result');
     document.getElementById('year').textContent = new Date().getFullYear();
+    function applyTheme(theme) {
+      const light = theme === 'light';
+      document.documentElement.classList.toggle('theme-light', light);
+      try { localStorage.setItem('alkabar_theme', light ? 'light' : 'dark'); } catch {}
+      document.querySelectorAll('[data-theme-toggle]').forEach(toggle => {
+        toggle.setAttribute('aria-label', `Switch to ${light ? 'dark' : 'light'} mode`);
+        toggle.querySelector('[data-theme-label]').textContent = light ? 'Dark mode' : 'Light mode';
+        toggle.querySelector('[data-theme-icon]').textContent = light ? '☾' : '☼';
+      });
+    }
+    document.querySelectorAll('[data-theme-toggle]').forEach(toggle => toggle.addEventListener('click', () => applyTheme(document.documentElement.classList.contains('theme-light') ? 'dark' : 'light')));
+    applyTheme(document.documentElement.classList.contains('theme-light') ? 'light' : 'dark');
 
     function renderTimeline(stage) {
       document.getElementById('timeline').innerHTML = milestones.map((label, index) => {
@@ -85,7 +116,8 @@
       button.textContent = 'Searching…';
       const ref = document.getElementById('tracking-ref').value.trim();
       try {
-        const response = await fetch('/api/track/' + encodeURIComponent(ref));
+        if (!ref) throw new Error('Enter a Job Number or Container Ref to track your shipment.');
+        const response = await fetchWithTimeout('/api/track/' + encodeURIComponent(ref));
         const data = await response.json().catch(() => ({}));
         if (response.status === 404) throw new Error('No shipment found. Please check your reference number.');
         if (!response.ok) throw new Error(data.error || 'We could not look up your shipment right now. Please try again.');
@@ -96,7 +128,7 @@
         renderTimeline(stage);
         resultBox.classList.remove('hidden');
       } catch (error) {
-        errorBox.textContent = error.message || 'We could not look up your shipment right now. Please try again.';
+        errorBox.textContent = error instanceof TypeError || error?.name === 'AbortError' ? 'We could not reach the tracking service. Please try again in a moment.' : (error.message || 'We could not look up your shipment right now. Please try again.');
         errorBox.classList.remove('hidden');
       } finally {
         button.disabled = false;

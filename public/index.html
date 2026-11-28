@@ -7,11 +7,30 @@
   <meta name="description" content="ALKABAR OASIS INVESTMENT LTD — general trade, customs clearance and freight forwarding in Mombasa, Kenya.">
   <title>ALKABAR OASIS INVESTMENT LTD | Trade & Logistics</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>try { if (localStorage.getItem('alkabar_theme') === 'light') document.documentElement.classList.add('theme-light'); } catch {}</script>
   <style>
     html { scroll-behavior: smooth; }
     body { background: #0a192f; }
     .hero-bg { background-image: linear-gradient(90deg, rgba(10,25,47,.92) 0%, rgba(10,25,47,.72) 48%, rgba(10,25,47,.34) 100%), url('https://commons.wikimedia.org/wiki/Special:FilePath/Container_ship_exiting_Mombasa_port,_Kenya_01.jpg'); background-position: center; background-size: cover; }
     .gold-glow { box-shadow: 0 12px 35px rgba(250,204,21,.18); }
+    html.theme-light body { background: #f8fafc; color: #0f172a; }
+    html.theme-light header { background: rgba(255,255,255,.96); border-color: #e2e8f0; }
+    html.theme-light header a.text-slate-300 { color: #334155; }
+    html.theme-light #home { background-image: linear-gradient(90deg, rgba(248,250,252,.94) 0%, rgba(248,250,252,.82) 48%, rgba(248,250,252,.54) 100%), url('https://commons.wikimedia.org/wiki/Special:FilePath/Container_ship_exiting_Mombasa_port,_Kenya_01.jpg'); }
+    html.theme-light #home h1 { color: #0a192f; }
+    html.theme-light #home p.text-slate-200 { color: #334155; }
+    html.theme-light #home p.text-yellow-300 { color: #a16207; }
+    html.theme-light #mobile-menu a { color: #334155; }
+    html.theme-light #track { background: #e2e8f0; color: #0a192f; }
+    html.theme-light #track p.text-slate-300, html.theme-light #track label { color: #334155; }
+    html.theme-light #track form { border-color: #cbd5e1; background: #fff; }
+    html.theme-light #track input { border-color: #cbd5e1; background: #f8fafc; color: #0f172a; }
+    html.theme-light #track-result { color: #334155; }
+    html.theme-light #contact { border-color: #e2e8f0; background: #fff; }
+    html.theme-light #contact h2 { color: #0f172a; }
+    html.theme-light #contact .text-slate-400, html.theme-light #contact .text-slate-500 { color: #475569; }
+    html.theme-light #contact .border-white\/10 { border-color: #e2e8f0; }
+    html.theme-light [data-theme-toggle] { border-color: #cbd5e1; background: #fff; color: #0f172a; }
   </style>
 </head>
 <body class="text-slate-100 antialiased">
@@ -41,6 +60,7 @@
     </div>
   </header>
   <a href="/admin.html?register=1" class="fixed right-2 top-2 z-[60] grid h-5 w-5 place-items-center rounded-full" aria-label="Admin setup" title="Admin setup"><span class="h-2.5 w-2.5 rounded-full border border-yellow-300 bg-black shadow-[0_0_0_2px_rgba(10,25,47,.8)]"></span></a>
+  <button type="button" data-theme-toggle class="fixed bottom-4 left-4 z-[55] inline-flex min-h-10 items-center gap-2 rounded-full border border-white/20 bg-[#0a192f]/90 px-4 text-xs font-bold text-white shadow-lg backdrop-blur" aria-label="Switch to light mode"><span data-theme-icon aria-hidden="true">☼</span><span data-theme-label>Light mode</span></button>
 
   <main>
     <section id="home" class="hero-bg flex min-h-[calc(100svh-76px)] items-center">
@@ -83,7 +103,7 @@
     <div class="mx-auto grid max-w-7xl gap-9 sm:grid-cols-2 lg:grid-cols-3">
       <div><a href="#home" class="text-lg font-black tracking-wide">ALKABAR <span class="text-yellow-400">OASIS</span></a><p class="mt-3 max-w-sm text-sm leading-6 text-slate-400">ALKABAR OASIS INVESTMENT LTD<br>General trade and logistics solutions.</p></div>
       <div><h2 class="font-bold text-white">Visit our office</h2><address class="mt-3 text-sm not-italic leading-6 text-slate-400">Uganda Property Building,<br>Moi Avenue, Mombasa, Kenya</address></div>
-      <div><h2 class="font-bold text-white">Call us</h2><p class="mt-3 text-sm leading-6 text-slate-400">Phone numbers to be confirmed.<br>Please contact the office to update this section.</p></div>
+      <div><h2 class="font-bold text-white">Call us</h2><p class="mt-3 text-sm leading-6 text-slate-400">Phone details coming soon.<br>Please check back for updates.</p></div>
     </div>
     <div class="mx-auto mt-10 max-w-7xl border-t border-white/10 pt-5 text-xs text-slate-500">© <span id="year"></span> ALKABAR OASIS INVESTMENT LTD. All rights reserved. <span class="mt-2 block">Hero photo: <a class="underline hover:text-slate-300" href="https://commons.wikimedia.org/wiki/File:Container_ship_exiting_Mombasa_port,_Kenya_01.jpg" target="_blank" rel="noreferrer">Ian Kiptoo / Wikimedia Commons</a>, <a class="underline hover:text-slate-300" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>.</span></div>
   </footer>
@@ -109,6 +129,11 @@
   </div>
 
   <script>
+    function fetchWithTimeout(url, options = {}, timeoutMs = 15000) {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), timeoutMs);
+      return fetch(url, { ...options, signal: controller.signal }).finally(() => clearTimeout(timeout));
+    }
     const menuToggle = document.getElementById('menu-toggle');
     const mobileMenu = document.getElementById('mobile-menu');
     menuToggle.addEventListener('click', () => {
@@ -122,15 +147,40 @@
     }));
     document.getElementById('year').textContent = new Date().getFullYear();
 
+    function applyTheme(theme) {
+      const light = theme === 'light';
+      document.documentElement.classList.toggle('theme-light', light);
+      try { localStorage.setItem('alkabar_theme', light ? 'light' : 'dark'); } catch {}
+      document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+        button.setAttribute('aria-label', `Switch to ${light ? 'dark' : 'light'} mode`);
+        button.querySelector('[data-theme-label]').textContent = light ? 'Dark mode' : 'Light mode';
+        button.querySelector('[data-theme-icon]').textContent = light ? '☾' : '☼';
+      });
+    }
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => button.addEventListener('click', () => applyTheme(document.documentElement.classList.contains('theme-light') ? 'dark' : 'light')));
+    applyTheme(document.documentElement.classList.contains('theme-light') ? 'light' : 'dark');
+
     const grid = document.getElementById('service-grid');
     const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    fetch('/api/public/services')
-      .then(response => { if (!response.ok) throw new Error('Services are temporarily unavailable.'); return response.json(); })
-      .then(services => {
-        if (!services.length) { grid.innerHTML = '<p class="col-span-full py-8 text-center text-slate-500">Our service information is being updated. Please contact our office.</p>'; return; }
-        grid.innerHTML = services.map(service => `<article class="rounded-xl border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"><div class="grid h-14 w-14 place-items-center rounded-lg bg-amber-100 text-3xl" aria-hidden="true">${escapeHtml(service.icon || '🚢')}</div><h3 class="mt-6 text-xl font-extrabold">${escapeHtml(service.name)}</h3><p class="mt-3 leading-7 text-slate-600">${escapeHtml(service.description)}</p></article>`).join('');
-      })
-      .catch(() => { grid.innerHTML = '<p class="col-span-full py-8 text-center text-slate-500">Services could not be loaded right now. Please refresh to try again.</p>'; });
+    async function loadServices() {
+      grid.innerHTML = '<p class="col-span-full py-8 text-center text-slate-500" role="status">Loading services…</p>';
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 12000);
+      try {
+        const response = await fetch('/api/public/services', { signal: controller.signal });
+        const services = await response.json().catch(() => null);
+        if (!response.ok || !Array.isArray(services)) throw new Error('Services are temporarily unavailable.');
+        if (!services.length) {
+          grid.innerHTML = '<div class="col-span-full rounded-xl border border-dashed border-slate-300 bg-white/70 px-6 py-10 text-center"><p class="font-bold text-slate-700">Services coming soon</p><p class="mt-2 text-sm text-slate-500">Our team is preparing this information. Please check back soon.</p></div>';
+          return;
+        }
+        grid.innerHTML = services.map(service => `<article class="rounded-xl border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"><div class="grid h-14 w-14 place-items-center rounded-lg bg-amber-100 text-3xl" aria-hidden="true">${escapeHtml(service.icon || '🚢')}</div><h3 class="mt-6 text-xl font-extrabold">${escapeHtml(service.name || 'Service')}</h3><p class="mt-3 leading-7 text-slate-600">${escapeHtml(service.description || 'More information coming soon.')}</p></article>`).join('');
+      } catch {
+        grid.innerHTML = '<div class="col-span-full rounded-xl border border-dashed border-amber-300 bg-white px-6 py-10 text-center"><p class="font-bold text-slate-700">Service list unavailable</p><p class="mt-2 text-sm text-slate-500">Please try again. If the problem continues, contact our office.</p><button type="button" data-retry-services class="mt-4 rounded-md bg-[#0a192f] px-4 py-2 text-sm font-bold text-white hover:bg-slate-700">Try again</button></div>';
+      } finally { clearTimeout(timer); }
+    }
+    grid.addEventListener('click', event => { if (event.target.closest('[data-retry-services]')) loadServices(); });
+    loadServices();
 
     document.getElementById('track-form').addEventListener('submit', async event => {
       event.preventDefault();
@@ -138,11 +188,12 @@
       const ref = document.getElementById('tracking-ref').value.trim();
       result.classList.remove('hidden'); result.textContent = 'Looking up your shipment…';
       try {
-        const response = await fetch('/api/track/' + encodeURIComponent(ref));
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.error || 'Could not find that shipment.');
+        if (!ref) throw new Error('Enter a Job Number or Container Ref to track your shipment.');
+        const response = await fetchWithTimeout('/api/track/' + encodeURIComponent(ref));
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(response.status === 404 ? 'No shipment found. Please check your reference number.' : (data.error || 'We could not look up your shipment right now. Please try again.'));
         result.textContent = `Job ${data.job_no} · ${data.cargo}${data.route ? ' · ' + data.route : ''} · Stage ${data.stage} of 5`;
-      } catch (error) { result.textContent = error.message || 'Shipment lookup failed. Please try again.'; }
+      } catch (error) { result.textContent = error instanceof TypeError || error?.name === 'AbortError' ? 'We could not reach the tracking service. Please try again in a moment.' : (error?.message || 'Shipment lookup failed. Please try again.'); }
     });
 
     const chatPanel = document.getElementById('chat-panel');
@@ -177,12 +228,12 @@
       const send = document.getElementById('chat-send');
       send.disabled = true;
       try {
-        const response = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message }) });
+        const response = await fetchWithTimeout('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message }) });
         const data = await response.json().catch(() => ({}));
         if (!response.ok) throw new Error(data.error || 'Chat is temporarily unavailable. Please try again.');
         pending.textContent = data.reply || 'Sorry, I could not prepare a response. Please try again.';
       } catch (error) {
-        pending.textContent = error.message || 'Chat is temporarily unavailable. Please try again.';
+        pending.textContent = error instanceof TypeError || error?.name === 'AbortError' ? 'We could not connect to the assistant. Please try again in a moment.' : (error?.message || 'Chat is temporarily unavailable. Please try again.');
       } finally { send.disabled = false; chatInput.focus(); }
     });
     chatInput.addEventListener('keydown', event => {
