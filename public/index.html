@@ -89,6 +89,26 @@
     <div class="mx-auto mt-10 max-w-7xl border-t border-white/10 pt-5 text-xs text-slate-500">© <span id="year"></span> ALKABAR OASIS INVESTMENT LTD. All rights reserved. <span class="mt-2 block">Hero photo: <a class="underline hover:text-slate-300" href="https://commons.wikimedia.org/wiki/File:Container_ship_exiting_Mombasa_port,_Kenya_01.jpg" target="_blank" rel="noreferrer">Ian Kiptoo / Wikimedia Commons</a>, <a class="underline hover:text-slate-300" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>.</span></div>
   </footer>
 
+  <div id="chat-widget" class="fixed bottom-5 right-5 z-[60] flex flex-col items-end sm:bottom-6 sm:right-6">
+    <section id="chat-panel" class="mb-3 hidden w-[calc(100vw-2.5rem)] max-w-sm overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-2xl shadow-black/30" role="dialog" aria-label="Alkabar Oasis chat">
+      <div class="flex items-center justify-between bg-[#0a192f] px-4 py-4 text-white">
+        <div class="flex items-center gap-3"><span class="grid h-10 w-10 place-items-center rounded-full border border-yellow-400/60 bg-yellow-400/10 font-black text-yellow-300">AO</span><div><h2 class="text-sm font-extrabold">Alkabar Assistant</h2><p class="mt-0.5 text-xs text-slate-300">Here to help with your shipment</p></div></div>
+        <button id="chat-close" class="grid h-9 w-9 place-items-center rounded-md text-2xl text-slate-300 hover:bg-white/10 hover:text-white" aria-label="Close chat">×</button>
+      </div>
+      <div id="chat-messages" class="flex h-80 flex-col gap-3 overflow-y-auto bg-slate-50 p-4" aria-live="polite" aria-relevant="additions text">
+        <div class="max-w-[90%] self-start rounded-2xl rounded-tl-sm bg-white px-3.5 py-3 text-sm leading-5 text-slate-700 shadow-sm">Welcome to Alkabar Oasis. How can I help you?</div>
+      </div>
+      <form id="chat-form" class="border-t border-slate-200 bg-white p-3">
+        <label for="chat-input" class="sr-only">Your message</label>
+        <div class="flex items-end gap-2"><textarea id="chat-input" rows="1" maxlength="1200" required placeholder="Ask us anything…" class="max-h-28 min-h-11 flex-1 resize-y rounded-xl border border-slate-300 px-3 py-2.5 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-100"></textarea><button id="chat-send" class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-yellow-400 text-[#0a192f] transition hover:bg-yellow-300 disabled:opacity-50" aria-label="Send message"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 14-7-4 14-3-6-7-1Zm7 1 7-8"/></svg></button></div>
+        <p class="mt-2 px-1 text-[10px] text-slate-400">For shipment tracking, include your Job Number or Container Ref.</p>
+      </form>
+    </section>
+    <button id="chat-toggle" class="gold-glow grid h-14 w-14 place-items-center rounded-full bg-yellow-400 text-[#0a192f] transition hover:scale-105 hover:bg-yellow-300 focus:outline-none focus:ring-4 focus:ring-yellow-200/50" aria-label="Open chat" aria-expanded="false" aria-controls="chat-panel">
+      <svg id="chat-toggle-icon" class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg>
+    </button>
+  </div>
+
   <script>
     const menuToggle = document.getElementById('menu-toggle');
     const mobileMenu = document.getElementById('mobile-menu');
@@ -124,6 +144,53 @@
         if (!response.ok) throw new Error(data.error || 'Could not find that shipment.');
         result.textContent = `Job ${data.job_no} · ${data.cargo}${data.route ? ' · ' + data.route : ''} · Stage ${data.stage} of 5`;
       } catch (error) { result.textContent = error.message || 'Shipment lookup failed. Please try again.'; }
+    });
+
+    const chatPanel = document.getElementById('chat-panel');
+    const chatToggle = document.getElementById('chat-toggle');
+    const chatInput = document.getElementById('chat-input');
+    const chatMessages = document.getElementById('chat-messages');
+    function setChatOpen(open) {
+      chatPanel.classList.toggle('hidden', !open);
+      chatToggle.setAttribute('aria-expanded', String(open));
+      chatToggle.setAttribute('aria-label', open ? 'Close chat' : 'Open chat');
+      if (open) chatInput.focus();
+    }
+    function addChatBubble(text, sender) {
+      const bubble = document.createElement('div');
+      bubble.className = sender === 'user'
+        ? 'max-w-[90%] self-end rounded-2xl rounded-tr-sm bg-[#0a192f] px-3.5 py-3 text-sm leading-5 text-white'
+        : 'max-w-[90%] self-start rounded-2xl rounded-tl-sm bg-white px-3.5 py-3 text-sm leading-5 text-slate-700 shadow-sm';
+      bubble.textContent = text;
+      chatMessages.appendChild(bubble);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+      return bubble;
+    }
+    chatToggle.addEventListener('click', () => setChatOpen(chatPanel.classList.contains('hidden')));
+    document.getElementById('chat-close').addEventListener('click', () => setChatOpen(false));
+    document.getElementById('chat-form').addEventListener('submit', async event => {
+      event.preventDefault();
+      const message = chatInput.value.trim();
+      if (!message) return;
+      addChatBubble(message, 'user');
+      chatInput.value = '';
+      const pending = addChatBubble('One moment…', 'assistant');
+      const send = document.getElementById('chat-send');
+      send.disabled = true;
+      try {
+        const response = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message }) });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || 'Chat is temporarily unavailable. Please try again.');
+        pending.textContent = data.reply || 'Sorry, I could not prepare a response. Please try again.';
+      } catch (error) {
+        pending.textContent = error.message || 'Chat is temporarily unavailable. Please try again.';
+      } finally { send.disabled = false; chatInput.focus(); }
+    });
+    chatInput.addEventListener('keydown', event => {
+      if (event.key === 'Enter' && !event.shiftKey) {
+        event.preventDefault();
+        document.getElementById('chat-form').requestSubmit();
+      }
     });
   </script>
 </body>
