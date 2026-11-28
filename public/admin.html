@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a192f">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Staff Login | ALKABAR OASIS INVESTMENT LTD</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: radial-gradient(ellipse at top, #142b4d 0%, #0a192f 52%, #071326 100%); }
+    @keyframes shake { 10%, 90% { transform: translateX(-2px); } 20%, 80% { transform: translateX(4px); } 30%, 50%, 70% { transform: translateX(-6px); } 40%, 60% { transform: translateX(6px); } }
+    .shake { animation: shake .42s ease-in-out; }
+  </style>
+</head>
+<body class="min-h-screen text-slate-100 antialiased">
+  <header class="border-b border-white/10">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+      <a href="/" class="flex items-center gap-3" aria-label="Alkabar Oasis home">
+        <span class="grid h-10 w-10 place-items-center rounded-full border-2 border-yellow-400 font-black text-yellow-400">AO</span>
+        <span class="leading-tight"><span class="block text-sm font-extrabold tracking-[.12em]">ALKABAR OASIS</span><span class="text-[10px] tracking-[.2em] text-slate-400">INVESTMENT LTD</span></span>
+      </a>
+      <a href="/" class="text-sm font-semibold text-slate-300 transition hover:text-yellow-300">Back to website</a>
+    </div>
+  </header>
+
+  <main class="mx-auto flex min-h-[calc(100svh-73px)] max-w-6xl items-center justify-center px-5 py-12">
+    <section id="login-view" class="w-full max-w-md">
+      <div id="login-card" class="rounded-2xl border border-white/10 bg-[#0d203b]/90 p-7 shadow-2xl shadow-black/30 backdrop-blur sm:p-9">
+        <div class="mb-8 text-center">
+          <span class="mx-auto grid h-14 w-14 place-items-center rounded-full border border-yellow-400/50 bg-yellow-400/10 text-2xl text-yellow-300" aria-hidden="true">✦</span>
+          <p class="mt-5 text-xs font-bold uppercase tracking-[.24em] text-yellow-300">Staff access</p>
+          <h1 class="mt-2 text-3xl font-black">Welcome back</h1>
+          <p class="mt-2 text-sm leading-6 text-slate-400">Sign in to manage shipments and service requests.</p>
+        </div>
+        <form id="login-form" class="space-y-5">
+          <label for="email" class="block text-sm font-semibold text-slate-200">Email
+            <input id="email" name="email" type="email" autocomplete="username" required class="mt-2 min-h-12 w-full rounded-lg border border-white/15 bg-[#071326] px-4 text-base text-white outline-none transition placeholder:text-slate-600 focus:border-yellow-400 focus:ring-2 focus:ring-yellow-400/20">
+          </label>
+          <label for="password" class="block text-sm font-semibold text-slate-200">Password
+            <input id="password" name="password" type="password" autocomplete="current-password" required class="mt-2 min-h-12 w-full rounded-lg border border-white/15 bg-[#071326] px-4 text-base text-white outline-none transition placeholder:text-slate-600 focus:border-yellow-400 focus:ring-2 focus:ring-yellow-400/20">
+          </label>
+          <p id="login-error" class="hidden rounded-md border border-red-400/30 bg-red-400/10 px-3 py-2.5 text-sm font-medium text-red-300" role="alert">Invalid email or password.</p>
+          <button id="login-button" class="min-h-12 w-full rounded-lg bg-yellow-400 px-5 font-extrabold text-[#0a192f] transition hover:bg-yellow-300 focus:outline-none focus:ring-2 focus:ring-yellow-200 focus:ring-offset-2 focus:ring-offset-[#0d203b] disabled:cursor-wait disabled:opacity-60">Sign in</button>
+        </form>
+      </div>
+      <p class="mt-6 text-center text-xs text-slate-500">Authorized staff only</p>
+    </section>
+
+    <section id="dashboard-view" class="hidden w-full self-start py-4">
+      <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[.24em] text-yellow-300">Staff workspace</p>
+          <h1 class="mt-2 text-3xl font-black sm:text-4xl">Admin Dashboard</h1>
+          <p id="welcome-message" class="mt-2 text-slate-300"></p>
+        </div>
+        <button id="logout-button" class="min-h-11 rounded-lg border border-white/15 px-5 text-sm font-semibold text-slate-200 transition hover:border-yellow-400 hover:text-yellow-300">Sign out</button>
+      </div>
+      <div class="mt-8 rounded-2xl border border-white/10 bg-[#0d203b]/90 p-5 shadow-xl sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div><h2 class="text-xl font-bold">Recent shipments</h2><p class="mt-1 text-sm text-slate-400">Shipment records available to your staff account.</p></div>
+          <a href="/" class="rounded-lg bg-yellow-400 px-4 py-2.5 text-sm font-bold text-[#0a192f] transition hover:bg-yellow-300">View public site</a>
+        </div>
+        <p id="jobs-message" class="mt-6 text-sm text-slate-400" role="status">Loading shipments…</p>
+        <div class="mt-5 overflow-x-auto">
+          <table id="jobs-table" class="hidden w-full min-w-[620px] border-collapse text-left text-sm">
+            <thead><tr class="border-b border-white/10 text-xs uppercase tracking-wider text-slate-400"><th class="px-3 py-3 font-semibold">Job Number</th><th class="px-3 py-3 font-semibold">Client</th><th class="px-3 py-3 font-semibold">Cargo</th><th class="px-3 py-3 font-semibold">Stage</th></tr></thead>
+            <tbody id="jobs-body" class="divide-y divide-white/10"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const TOKEN_KEY = 'alkabar_token';
+    const loginView = document.getElementById('login-view');
+    const dashboardView = document.getElementById('dashboard-view');
+    const loginCard = document.getElementById('login-card');
+    const loginError = document.getElementById('login-error');
+    const loginButton = document.getElementById('login-button');
+    const stageNames = ['Docs Received', 'Customs', 'Released', 'Dispatched', 'Delivered', 'Completed'];
+
+    function showLogin() {
+      localStorage.removeItem(TOKEN_KEY);
+      dashboardView.classList.add('hidden');
+      loginView.classList.remove('hidden');
+    }
+
+    async function loadDashboard(token, user) {
+      loginView.classList.add('hidden');
+      dashboardView.classList.remove('hidden');
+      document.getElementById('welcome-message').textContent = `Signed in as ${user?.name || 'staff'}${user?.role ? ' · ' + user.role : ''}`;
+      const message = document.getElementById('jobs-message');
+      const table = document.getElementById('jobs-table');
+      const body = document.getElementById('jobs-body');
+      message.textContent = 'Loading shipments…';
+      table.classList.add('hidden');
+      try {
+        const response = await fetch('/api/jobs', { headers: { Authorization: 'Bearer ' + token } });
+        if (response.status === 401) { showLogin(); loginError.textContent = 'Your session has expired. Please sign in again.'; loginError.classList.remove('hidden'); return; }
+        if (!response.ok) throw new Error('Shipments could not be loaded right now.');
+        const jobs = await response.json();
+        body.replaceChildren();
+        jobs.forEach(job => {
+          const row = document.createElement('tr');
+          [job.job_no, job.client_name, job.cargo, stageNames[Math.max(0, Math.min(5, Number(job.stage) || 0))]].forEach(value => {
+            const cell = document.createElement('td');
+            cell.className = 'px-3 py-4 text-slate-200';
+            cell.textContent = value || '—';
+            row.appendChild(cell);
+          });
+          body.appendChild(row);
+        });
+        if (!jobs.length) { message.textContent = 'No shipments have been added yet.'; return; }
+        message.textContent = `${jobs.length} shipment${jobs.length === 1 ? '' : 's'}`;
+        table.classList.remove('hidden');
+      } catch (error) { message.textContent = error.message || 'Shipments could not be loaded right now.'; }
+    }
+
+    document.getElementById('login-form').addEventListener('submit', async event => {
+      event.preventDefault();
+      loginError.classList.add('hidden');
+      loginButton.disabled = true;
+      loginButton.textContent = 'Signing in…';
+      const formData = new FormData(event.currentTarget);
+      try {
+        const response = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: formData.get('email'), password: formData.get('password') })
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || !data.token) throw new Error('Invalid email or password.');
+        localStorage.setItem(TOKEN_KEY, data.token);
+        await loadDashboard(data.token, data.user);
+      } catch {
+        loginError.textContent = 'Invalid email or password.';
+        loginError.classList.remove('hidden');
+        loginCard.classList.remove('shake');
+        void loginCard.offsetWidth;
+        loginCard.classList.add('shake');
+      } finally {
+        loginButton.disabled = false;
+        loginButton.textContent = 'Sign in';
+      }
+    });
+
+    document.getElementById('logout-button').addEventListener('click', showLogin);
+    const savedToken = localStorage.getItem(TOKEN_KEY);
+    if (savedToken) loadDashboard(savedToken, null);
+    else showLogin();
+  </script>
+</body>
+</html>
