@@ -12,7 +12,11 @@ app.set("trust proxy", 1);
 app.use(helmet({ contentSecurityPolicy: false })); // tighten once the front end has no inline scripts
 app.use(express.json({ limit: "200kb" }));
 
-const wrap = f => (q, s, n) => f(q, s, n).catch(e => { console.error(e); s.status(500).json({ error: "Something went wrong. Try again." }); });
+const wrap = f => (q, s, n) => f(q, s, n).catch(e => {
+  console.error(e);
+  if (e.code === "42P01" || e.code === "42703") return s.status(503).json({ error: "The database is not set up yet. Run the project's schema.sql in the connected Neon database, then try again." });
+  s.status(500).json({ error: "Something went wrong. Try again." });
+});
 const VALID_ROLES = new Set(["admin", "clearing_agent", "accounts"]);
 const auth = (...roles) => (q, s, n) => {
   try {

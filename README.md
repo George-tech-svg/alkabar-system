@@ -12,6 +12,8 @@ Status: written but not yet run against live services. Test every endpoint once 
 4. Create the first admin either by running `npm run seed`, or start the server with `npm start` and open the small black dot at the top-right of the public site to use the one-time registration form. Once an admin exists, registration closes permanently; the seed script will also refuse to add another admin.
 5. Serve the website from `public/`; the public and admin pages call the API routes below.
 
+For Vercel, make sure the Production `DATABASE_URL` points to the Neon database where you ran `schema.sql`. If admin setup reports a missing database schema, run the full `schema.sql` in that connected Neon database and retry registration.
+
 ## Staff roles
 The seeded account is an `admin`. Assign each additional staff account one of `clearing_agent` or `accounts` in Neon after creating the user:
 `update users set role='clearing_agent' where email=lower('staff@example.com');`
