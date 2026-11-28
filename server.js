@@ -6,7 +6,9 @@ const express = require("express"), helmet = require("helmet"), rate = require("
 for (const k of ["DATABASE_URL", "JWT_SECRET"]) if (!process.env[k]) { console.error("Missing " + k + " in .env"); process.exit(1); }
 cloudinary.config({ cloud_name: process.env.CLOUDINARY_CLOUD_NAME, api_key: process.env.CLOUDINARY_API_KEY, api_secret: process.env.CLOUDINARY_API_SECRET, secure: true });
 
-const db = new Pool({ connectionString: process.env.DATABASE_URL, max: 5 });
+const databaseUrl = new URL(process.env.DATABASE_URL);
+if (["prefer", "require", "verify-ca"].includes(databaseUrl.searchParams.get("sslmode"))) databaseUrl.searchParams.set("sslmode", "verify-full");
+const db = new Pool({ connectionString: databaseUrl.toString(), max: 5 });
 const app = express();
 app.set("trust proxy", 1);
 app.use(helmet({ contentSecurityPolicy: false })); // tighten once the front end has no inline scripts
@@ -379,5 +381,11 @@ app.post("/api/ai/extract", auth("admin", "clearing_agent"), rate({ windowMs: 60
   s.json({ fields, note: "Check every field against the original document before saving." });
 }));
 
-app.use(express.static(path.join(__dirname, "public")));
+app.use(express.static(path.join(__dirname, "public"), {
+  etag: true,
+  maxAge: "1h",
+  setHeaders(response, filePath) {
+    if (/\.html?$/i.test(filePath)) response.setHeader("Cache-Control", "public, max-age=0, must-revalidate");
+  }
+}));
 app.listen(process.env.PORT || 3000, () => console.log("Alkabar system running"));

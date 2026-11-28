@@ -2,8 +2,14 @@
   "name": "alkabar-system",
   "version": "0.1.0",
   "private": true,
-  "scripts": { "start": "node server.js", "seed": "node seed.js" },
-  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node seed.js",
+    "build:css": "tailwindcss -i ./tailwind.input.css -o ./public/tailwind.css --minify"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "dependencies": {
     "bcryptjs": "^2.4.3",
     "cloudinary": "^2.5.0",
@@ -13,5 +19,8 @@
     "helmet": "^7.1.0",
     "jsonwebtoken": "^9.0.2",
     "pg": "^8.12.0"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
   }
 }

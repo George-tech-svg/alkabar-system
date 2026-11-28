@@ -5,6 +5,7 @@ Status: written but not yet run against live services. Test every endpoint once 
 
 ## Set up
 1. `npm install`
+   Production pages use the generated local `public/tailwind.css`; after changing utility classes, regenerate it with `npm run build:css` before deploying.
 2. Copy `.env.example` to `.env` and fill in the server credentials (Neon, Cloudinary, DeepSeek, and Daraja). `ADMIN_EMAIL` and `ADMIN_PASSWORD` are needed only if you choose the seed setup method.
 3. Neon SQL Editor: paste and run `schema.sql` (run the updated schema again when applying later schema changes; it safely adds document filename, AI extraction, and M-Pesa tracking columns/tables to existing databases).
    The schema includes a public `services` table used by `GET /api/public/services`. Add active service rows directly in Neon; `name` and `description` are required, while `icon` (emoji), `sort_order`, and `active` are optional. For example:
