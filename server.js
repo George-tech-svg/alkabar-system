@@ -41,6 +41,41 @@ app.post("/api/login", rate({ windowMs: 15 * 60e3, max: 10 }), wrap(async (q, s)
   s.json({ token: jwt.sign({ id: u.id, role: u.role, name: u.name }, process.env.JWT_SECRET, { expiresIn: "12h" }), user: { name: u.name, role: u.role } });
 }));
 
+// Initial admin setup is available only until the first admin account is created.
+app.get("/api/admin-registration-status", rate({ windowMs: 60e3, max: 30 }), wrap(async (q, s) => {
+  const result = await db.query("select exists(select 1 from users where role='admin') as registered");
+  s.json({ available: !result.rows[0].registered });
+}));
+app.post("/api/register-admin", rate({ windowMs: 60 * 60e3, max: 5 }), wrap(async (q, s) => {
+  const body = q.body || {};
+  const name = String(body.name || "").trim().slice(0, 100);
+  const email = String(body.email || "").trim().toLowerCase().slice(0, 254);
+  const password = String(body.password || "");
+  if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 12 || password.length > 200) {
+    return s.status(400).json({ error: "Enter a valid name and email, and a password between 12 and 200 characters." });
+  }
+
+  const passwordHash = await bcrypt.hash(password, 12);
+  const client = await db.connect();
+  try {
+    await client.query("begin");
+    await client.query("select pg_advisory_xact_lock(90273451)");
+    const registered = await client.query("select id from users where role='admin' limit 1");
+    if (registered.rowCount) {
+      await client.query("rollback");
+      return s.status(409).json({ error: "Admin registration is closed. An administrator account already exists." });
+    }
+    const inserted = await client.query("insert into users(email,name,role,password_hash) values($1,$2,'admin',$3) returning id,name,role", [email, name, passwordHash]);
+    const user = inserted.rows[0];
+    await client.query("commit");
+    s.status(201).json({ token: jwt.sign({ id: user.id, role: user.role, name: user.name }, process.env.JWT_SECRET, { expiresIn: "12h" }), user: { name: user.name, role: user.role } });
+  } catch (error) {
+    await client.query("rollback");
+    if (error.code === "23505") return s.status(409).json({ error: "An account with this email already exists." });
+    throw error;
+  } finally { client.release(); }
+}));
+
 // ---- Public: tracking (status only, never charges or documents) and quote requests
 async function findPublicTracking(ref) {
   const k = String(ref || "").trim().toUpperCase().replace(/\s/g, "");

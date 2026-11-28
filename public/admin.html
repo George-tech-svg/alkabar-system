@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a192f">
   <meta name="robots" content="noindex, nofollow">
-  <title>Staff Login | ALKABAR OASIS INVESTMENT LTD</title>
+  <title>Admin Access | ALKABAR OASIS INVESTMENT LTD</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body { background: radial-gradient(ellipse at top, #142b4d 0%, #0a192f 52%, #071326 100%); }
@@ -31,7 +31,7 @@
       <div id="login-card" class="rounded-2xl border border-white/10 bg-[#0d203b]/90 p-7 shadow-2xl shadow-black/30 backdrop-blur sm:p-9">
         <div class="mb-8 text-center">
           <span class="mx-auto grid h-14 w-14 place-items-center rounded-full border border-yellow-400/50 bg-yellow-400/10 text-2xl text-yellow-300" aria-hidden="true">✦</span>
-          <p class="mt-5 text-xs font-bold uppercase tracking-[.24em] text-yellow-300">Staff access</p>
+          <p class="mt-5 text-xs font-bold uppercase tracking-[.24em] text-yellow-300">Admin &amp; staff access</p>
           <h1 class="mt-2 text-3xl font-black">Welcome back</h1>
           <p class="mt-2 text-sm leading-6 text-slate-400">Sign in to manage shipments and service requests.</p>
         </div>
@@ -47,6 +47,30 @@
         </form>
       </div>
       <p class="mt-6 text-center text-xs text-slate-500">Authorized staff only</p>
+    </section>
+
+    <section id="register-view" class="hidden w-full max-w-md">
+      <div class="rounded-2xl border border-white/10 bg-[#0d203b]/90 p-7 shadow-2xl shadow-black/30 backdrop-blur sm:p-9">
+        <div class="mb-8 text-center">
+          <span class="mx-auto grid h-14 w-14 place-items-center rounded-full border border-yellow-400/50 bg-yellow-400/10 text-2xl text-yellow-300" aria-hidden="true">✦</span>
+          <p class="mt-5 text-xs font-bold uppercase tracking-[.24em] text-yellow-300">Initial setup</p>
+          <h1 class="mt-2 text-3xl font-black">Create Admin Account</h1>
+          <p id="register-description" class="mt-2 text-sm leading-6 text-slate-400">Register the first administrator for this system. Registration closes after this account is created.</p>
+        </div>
+        <form id="register-form" class="hidden space-y-5">
+          <label for="register-name" class="block text-sm font-semibold text-slate-200">Full name<input id="register-name" name="name" type="text" autocomplete="name" required maxlength="100" class="mt-2 min-h-12 w-full rounded-lg border border-white/15 bg-[#071326] px-4 text-base text-white outline-none focus:border-yellow-400 focus:ring-2 focus:ring-yellow-400/20"></label>
+          <label for="register-email" class="block text-sm font-semibold text-slate-200">Email<input id="register-email" name="email" type="email" autocomplete="email" required maxlength="254" class="mt-2 min-h-12 w-full rounded-lg border border-white/15 bg-[#071326] px-4 text-base text-white outline-none focus:border-yellow-400 focus:ring-2 focus:ring-yellow-400/20"></label>
+          <label for="register-password" class="block text-sm font-semibold text-slate-200">Password <span class="font-normal text-slate-400">(at least 12 characters)</span><input id="register-password" name="password" type="password" autocomplete="new-password" required minlength="12" class="mt-2 min-h-12 w-full rounded-lg border border-white/15 bg-[#071326] px-4 text-base text-white outline-none focus:border-yellow-400 focus:ring-2 focus:ring-yellow-400/20"></label>
+          <label for="register-confirm-password" class="block text-sm font-semibold text-slate-200">Confirm password<input id="register-confirm-password" name="confirm_password" type="password" autocomplete="new-password" required minlength="12" class="mt-2 min-h-12 w-full rounded-lg border border-white/15 bg-[#071326] px-4 text-base text-white outline-none focus:border-yellow-400 focus:ring-2 focus:ring-yellow-400/20"></label>
+          <p id="register-message" class="hidden rounded-md border border-red-400/30 bg-red-400/10 px-3 py-2.5 text-sm font-medium text-red-300" role="alert"></p>
+          <button id="register-button" class="min-h-12 w-full rounded-lg bg-yellow-400 px-5 font-extrabold text-[#0a192f] transition hover:bg-yellow-300 disabled:cursor-wait disabled:opacity-60">Register as Admin</button>
+        </form>
+        <div id="register-closed" class="hidden rounded-lg border border-white/10 bg-white/5 p-4 text-center">
+          <p class="text-sm leading-6 text-slate-300">Admin registration is closed because an administrator account already exists.</p>
+          <button id="register-to-login" class="mt-4 font-bold text-yellow-300 underline-offset-4 hover:underline">Go to sign in</button>
+        </div>
+        <p id="register-checking" class="text-center text-sm text-slate-400" role="status">Checking admin registration…</p>
+      </div>
     </section>
 
     <section id="dashboard-view" class="fixed inset-0 z-20 hidden min-h-screen w-full overflow-y-auto bg-[#f8fafc] text-slate-900">
@@ -154,6 +178,9 @@
     const TOKEN_KEY = 'alkabar_token';
     const USER_KEY = 'alkabar_user';
     const loginView = document.getElementById('login-view');
+    const registerView = document.getElementById('register-view');
+    const registerForm = document.getElementById('register-form');
+    const registerMessage = document.getElementById('register-message');
     const dashboardView = document.getElementById('dashboard-view');
     const siteHeader = document.getElementById('site-header');
     const loginCard = document.getElementById('login-card');
@@ -179,8 +206,29 @@
       localStorage.removeItem(TOKEN_KEY);
       localStorage.removeItem(USER_KEY);
       dashboardView.classList.add('hidden');
+      registerView.classList.add('hidden');
       loginView.classList.remove('hidden');
       siteHeader.classList.remove('hidden');
+    }
+
+    async function initializeAdminRegistration() {
+      loginView.classList.add('hidden');
+      registerView.classList.remove('hidden');
+      const checking = document.getElementById('register-checking');
+      try {
+        const response = await fetch('/api/admin-registration-status');
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || 'Admin setup could not be checked. Try again later.');
+        checking.classList.add('hidden');
+        if (result.available) {
+          registerForm.classList.remove('hidden');
+        } else {
+          document.getElementById('register-closed').classList.remove('hidden');
+        }
+      } catch (error) {
+        checking.classList.remove('hidden');
+        checking.textContent = error.message || 'Admin setup could not be checked. Try again later.';
+      }
     }
 
     function configureRole() {
@@ -193,6 +241,7 @@
 
     async function loadDashboard(token, user) {
       loginView.classList.add('hidden');
+      registerView.classList.add('hidden');
       dashboardView.classList.remove('hidden');
       siteHeader.classList.add('hidden');
       const savedUser = user || JSON.parse(localStorage.getItem(USER_KEY) || '{}');
@@ -935,10 +984,57 @@
       }
     });
 
+    registerForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      registerMessage.classList.add('hidden');
+      const form = new FormData(registerForm);
+      const password = String(form.get('password') || '');
+      if (password !== String(form.get('confirm_password') || '')) {
+        registerMessage.textContent = 'The passwords do not match.';
+        registerMessage.classList.remove('hidden');
+        return;
+      }
+      const button = document.getElementById('register-button');
+      button.disabled = true;
+      button.textContent = 'Creating admin account…';
+      try {
+        const response = await fetch('/api/register-admin', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: form.get('name'), email: form.get('email'), password })
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || !data.token) {
+          const error = new Error(data.error || 'Admin registration could not be completed.');
+          error.status = response.status;
+          throw error;
+        }
+        localStorage.setItem(TOKEN_KEY, data.token);
+        localStorage.setItem(USER_KEY, JSON.stringify(data.user || {}));
+        await loadDashboard(data.token, data.user);
+      } catch (error) {
+        registerMessage.textContent = error.message || 'Admin registration could not be completed.';
+        registerMessage.classList.remove('hidden');
+        if (error.status === 409) {
+          registerForm.classList.add('hidden');
+          document.getElementById('register-closed').classList.remove('hidden');
+        }
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Register as Admin';
+      }
+    });
+
+    document.getElementById('register-to-login').addEventListener('click', () => {
+      registerView.classList.add('hidden');
+      loginView.classList.remove('hidden');
+    });
+
     document.getElementById('logout-button').addEventListener('click', showLogin);
     document.getElementById('notification-button').addEventListener('click', () => selectView('quotes'));
     const savedToken = localStorage.getItem(TOKEN_KEY);
     if (savedToken) loadDashboard(savedToken, JSON.parse(localStorage.getItem(USER_KEY) || '{}'));
+    else if (new URLSearchParams(location.search).get('register') === '1') initializeAdminRegistration();
     else showLogin();
   </script>
 </body>

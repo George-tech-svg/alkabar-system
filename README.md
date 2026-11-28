@@ -5,11 +5,11 @@ Status: written but not yet run against live services. Test every endpoint once 
 
 ## Set up
 1. `npm install`
-2. Copy `.env.example` to `.env` and fill it in (Neon, Cloudinary, DeepSeek, Daraja credentials, admin email and password).
+2. Copy `.env.example` to `.env` and fill in the server credentials (Neon, Cloudinary, DeepSeek, and Daraja). `ADMIN_EMAIL` and `ADMIN_PASSWORD` are needed only if you choose the seed setup method.
 3. Neon SQL Editor: paste and run `schema.sql` (run the updated schema again when applying later schema changes; it safely adds document filename, AI extraction, and M-Pesa tracking columns/tables to existing databases).
    The schema includes a public `services` table used by `GET /api/public/services`. Add active service rows directly in Neon; `name` and `description` are required, while `icon` (emoji), `sort_order`, and `active` are optional. For example:
    `insert into services(name,description,icon,sort_order) values ('Customs Clearance','Customs documentation and clearance support.','📋',1);`
-4. `npm run seed` creates the first admin. `npm start` runs the server on port 3000.
+4. Create the first admin either by running `npm run seed`, or start the server with `npm start` and open the small black dot at the top-right of the public site to use the one-time registration form. Once an admin exists, registration closes permanently; the seed script will also refuse to add another admin.
 5. Serve the website from `public/`; the public and admin pages call the API routes below.
 
 ## Staff roles
@@ -21,7 +21,7 @@ Run the updated `schema.sql` once to migrate legacy `staff` roles to `clearing_a
 Admins can use all staff endpoints. Clearing agents can create and update operational job fields, advance stages, and manage documents; job responses omit fees, payments, payment status, and invoice value. Accounts staff can view jobs and financial totals, record manual or M-Pesa payments, and cannot create or update jobs. Quote access is admin-only. API middleware enforces these rules independently of the dashboard UI.
 
 ## Endpoints
-Public: `GET /api/track/:ref`, `POST /api/chat`, `POST /api/quotes`, `POST /api/login`
+Public: `GET /api/track/:ref`, `POST /api/chat`, `POST /api/quotes`, `POST /api/login`, `GET /api/admin-registration-status`, one-time `POST /api/register-admin`
 `GET /api/public/services` returns active service cards ordered by `sort_order` and name.
 `POST /api/chat` uses the public tracking fields only for shipment questions; general AI replies require `DEEPSEEK_API_KEY`.
 Staff can request an M-Pesa STK Push with `POST /api/mpesa/pay`; Daraja credentials, a public HTTPS `MPESA_CALLBACK_URL` ending in `/api/mpesa/callback`, and a long random `MPESA_CALLBACK_TOKEN` are required. The server appends the token to the callback URL. The callback records a payment only when its checkout ID, amount, phone, and receipt match a pending request, then updates the job's payment status and the open admin drawer shows a success toast. Payment status is derived from recorded payments against total fees, so partial payments remain marked partially paid. Keep all Daraja credentials in server environment settings. Sandbox requests use `MPESA_ENV=sandbox`; live prompts require Safaricom production credentials and `MPESA_ENV=production`.
