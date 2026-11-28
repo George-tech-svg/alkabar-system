@@ -7,19 +7,18 @@
   <meta name="description" content="ALKABAR OASIS INVESTMENT LTD — general trade, customs clearance and freight forwarding in Mombasa, Kenya.">
   <title>ALKABAR OASIS INVESTMENT LTD | Trade & Logistics</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
-  <link rel="preload" as="image" href="https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Container_ship_exiting_Mombasa_port%2C_Kenya_01.jpg/1280px-Container_ship_exiting_Mombasa_port%2C_Kenya_01.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="/images/port-hero.jpg" fetchpriority="high">
   <link rel="stylesheet" href="/tailwind.css">
   <script>try { if (localStorage.getItem('alkabar_theme') === 'light') document.documentElement.classList.add('theme-light'); } catch {}</script>
   <style>
     html { scroll-behavior: smooth; }
     body { background: #0a192f; }
-    .hero-bg { background-image: linear-gradient(90deg, rgba(10,25,47,.92) 0%, rgba(10,25,47,.72) 48%, rgba(10,25,47,.34) 100%), url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Container_ship_exiting_Mombasa_port%2C_Kenya_01.jpg/1280px-Container_ship_exiting_Mombasa_port%2C_Kenya_01.jpg'); background-position: center; background-size: cover; }
+    .hero-bg { background-image: linear-gradient(90deg, rgba(10,25,47,.92) 0%, rgba(10,25,47,.72) 48%, rgba(10,25,47,.34) 100%), url('/images/port-hero.jpg'); background-position: center; background-size: cover; }
     .gold-glow { box-shadow: 0 12px 35px rgba(250,204,21,.18); }
     html.theme-light body { background: #f8fafc; color: #0f172a; }
     html.theme-light header { background: rgba(255,255,255,.96); border-color: #e2e8f0; }
     html.theme-light header a.text-slate-300 { color: #334155; }
-    html.theme-light #home { background-image: linear-gradient(90deg, rgba(248,250,252,.94) 0%, rgba(248,250,252,.82) 48%, rgba(248,250,252,.54) 100%), url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Container_ship_exiting_Mombasa_port%2C_Kenya_01.jpg/1280px-Container_ship_exiting_Mombasa_port%2C_Kenya_01.jpg'); }
+    html.theme-light #home { background-image: linear-gradient(90deg, rgba(248,250,252,.94) 0%, rgba(248,250,252,.82) 48%, rgba(248,250,252,.54) 100%), url('/images/port-hero.jpg'); }
     html.theme-light #home h1 { color: #0a192f; }
     html.theme-light #home p.text-slate-200 { color: #334155; }
     html.theme-light #home p.text-yellow-300 { color: #a16207; }
@@ -108,7 +107,7 @@
       <div><h2 class="font-bold text-white">Visit our office</h2><address class="mt-3 text-sm not-italic leading-6 text-slate-400">Uganda Property Building,<br>Moi Avenue, Mombasa, Kenya</address></div>
       <div><h2 class="font-bold text-white">Call us</h2><p class="mt-3 text-sm leading-6 text-slate-400">Phone details coming soon.<br>Please check back for updates.</p></div>
     </div>
-    <div class="mx-auto mt-10 max-w-7xl border-t border-white/10 pt-5 text-xs text-slate-500">© <span id="year"></span> ALKABAR OASIS INVESTMENT LTD. All rights reserved. <span class="mt-2 block">Hero photo: <a class="underline hover:text-slate-300" href="https://commons.wikimedia.org/wiki/File:Container_ship_exiting_Mombasa_port,_Kenya_01.jpg" target="_blank" rel="noreferrer">Ian Kiptoo / Wikimedia Commons</a>, <a class="underline hover:text-slate-300" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>.</span></div>
+    <div class="mx-auto mt-10 max-w-7xl border-t border-white/10 pt-5 text-xs text-slate-500">© <span id="year"></span> ALKABAR OASIS INVESTMENT LTD. All rights reserved. <span class="mt-2 block">Logistics photography: <a class="underline hover:text-slate-300" href="https://www.pexels.com/photo/cargo-containers-at-the-port-12999283/" target="_blank" rel="noreferrer">Jimmy Chan</a>, <a class="underline hover:text-slate-300" href="https://www.pexels.com/photo/aerial-view-of-containers-and-machinery-in-a-port-24244232/" target="_blank" rel="noreferrer">Diego F. Parra</a>, <a class="underline hover:text-slate-300" href="https://www.pexels.com/photo/industrial-worker-operating-forklift-in-warehouse-37769434/" target="_blank" rel="noreferrer">Visen Group</a> and <a class="underline hover:text-slate-300" href="https://www.pexels.com/photo/industrial-warehouse-with-stacked-cardboard-boxes-34221998/" target="_blank" rel="noreferrer">Freek Wolsink</a> via <a class="underline hover:text-slate-300" href="https://www.pexels.com/license/" target="_blank" rel="noreferrer">Pexels license</a>.</span></div>
   </footer>
 
   <div id="chat-widget" class="fixed bottom-5 right-5 z-[60] flex flex-col items-end sm:bottom-6 sm:right-6">
@@ -165,6 +164,13 @@
 
     const grid = document.getElementById('service-grid');
     const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const servicePhoto = name => {
+      const label = String(name || '').toLowerCase();
+      if (/custom|clearance|document/.test(label)) return { src: '/images/warehouse-forklift.jpg', alt: 'Forklift operator moving cargo in a warehouse' };
+      if (/freight|forward|ship|cargo|transport/.test(label)) return { src: '/images/cargo-ship.jpg', alt: 'Container vessel alongside a cargo port' };
+      if (/trade|supply|warehouse|storage/.test(label)) return { src: '/images/warehouse-storage.jpg', alt: 'Goods stored and ready for shipment' };
+      return { src: '/images/port-containers.jpg', alt: 'Shipping containers stacked at a busy port' };
+    };
     async function loadServices() {
       grid.innerHTML = '<p class="col-span-full py-8 text-center text-slate-500" role="status">Loading services…</p>';
       const controller = new AbortController();
@@ -177,7 +183,7 @@
           grid.innerHTML = '<div class="col-span-full rounded-xl border border-dashed border-slate-300 bg-white/70 px-6 py-10 text-center"><p class="font-bold text-slate-700">Services coming soon</p><p class="mt-2 text-sm text-slate-500">Our team is preparing this information. Please check back soon.</p></div>';
           return;
         }
-        grid.innerHTML = services.map(service => `<article class="rounded-xl border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"><div class="grid h-14 w-14 place-items-center rounded-lg bg-amber-100 text-3xl" aria-hidden="true">${escapeHtml(service.icon || '🚢')}</div><h3 class="mt-6 text-xl font-extrabold">${escapeHtml(service.name || 'Service')}</h3><p class="mt-3 leading-7 text-slate-600">${escapeHtml(service.description || 'More information coming soon.')}</p></article>`).join('');
+        grid.innerHTML = services.map(service => { const photo = servicePhoto(service.name); return `<article class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"><div class="relative h-48 overflow-hidden bg-slate-100"><img src="${photo.src}" alt="${photo.alt}" class="h-full w-full object-cover transition duration-500 hover:scale-105" loading="lazy" decoding="async" width="1200" height="800"><span class="absolute bottom-3 left-3 grid h-11 w-11 place-items-center rounded-lg border border-white/60 bg-white/95 text-2xl shadow-sm" aria-hidden="true">${escapeHtml(service.icon || '🚢')}</span></div><div class="p-6"><h3 class="text-xl font-extrabold">${escapeHtml(service.name || 'Service')}</h3><p class="mt-3 leading-7 text-slate-600">${escapeHtml(service.description || 'More information coming soon.')}</p></div></article>`; }).join('');
       } catch {
         grid.innerHTML = '<div class="col-span-full rounded-xl border border-dashed border-amber-300 bg-white px-6 py-10 text-center"><p class="font-bold text-slate-700">Service list unavailable</p><p class="mt-2 text-sm text-slate-500">Please try again. If the problem continues, contact our office.</p><button type="button" data-retry-services class="mt-4 rounded-md bg-[#0a192f] px-4 py-2 text-sm font-bold text-white hover:bg-slate-700">Try again</button></div>';
       } finally { clearTimeout(timer); }
