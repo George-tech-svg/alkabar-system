@@ -162,13 +162,21 @@
             </div>
           </section>
 
-          <section data-panel="payments" class="dashboard-panel hidden"><div><p class="text-sm font-semibold text-amber-700">Finance</p><h1 class="mt-1 text-3xl font-black tracking-tight">Payments</h1><p class="mt-2 text-sm text-slate-500">Payment records are attached to individual shipment jobs.</p></div><div class="mt-7 rounded-xl border border-slate-200 bg-white p-7 shadow-sm"><div class="grid h-12 w-12 place-items-center rounded-xl bg-amber-50 text-2xl text-amber-700">◉</div><h2 class="mt-4 text-lg font-bold">Payment workspace</h2><p class="mt-2 max-w-2xl text-sm leading-6 text-slate-500">Open a job in the staff workspace to review its recorded payments. A consolidated payments view can be added when a dedicated payments list endpoint is available.</p></div></section>
+          <section data-panel="payments" class="dashboard-panel hidden"><div class="flex flex-wrap items-end justify-between gap-4"><div><p class="text-sm font-semibold text-amber-700">Finance</p><h1 class="mt-1 text-3xl font-black tracking-tight">Payments</h1><p class="mt-2 text-sm text-slate-500">Review manual and M-Pesa receipts across all shipments.</p></div><button id="payments-refresh" class="min-h-10 rounded-lg border border-slate-300 bg-white px-4 text-sm font-bold text-slate-700 hover:bg-slate-50">Refresh</button></div><div class="mt-6 grid gap-4 sm:grid-cols-3"><article class="rounded-xl border border-slate-200 bg-white p-5"><p class="text-sm text-slate-500">Payments recorded</p><p id="payments-count" class="mt-2 text-2xl font-black">—</p></article><article class="rounded-xl border border-slate-200 bg-white p-5"><p class="text-sm text-slate-500">Total received</p><p id="payments-total" class="mt-2 text-2xl font-black">—</p></article><article class="rounded-xl border border-slate-200 bg-white p-5"><p class="text-sm text-slate-500">M-Pesa receipts</p><p id="payments-mpesa-count" class="mt-2 text-2xl font-black">—</p></article></div><div class="mt-6 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6"><p id="payments-message" class="text-sm text-slate-500" role="status">Loading payments…</p><div class="mt-3 overflow-x-auto"><table id="payments-table" class="hidden w-full min-w-[760px] text-left text-sm"><thead><tr class="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500"><th class="px-3 py-3">Date</th><th class="px-3 py-3">Job</th><th class="px-3 py-3">Client</th><th class="px-3 py-3">Amount</th><th class="px-3 py-3">Method</th><th class="px-3 py-3">Reference</th><th class="px-3 py-3"></th></tr></thead><tbody id="payments-body" class="divide-y divide-slate-100"></tbody></table></div></div></section>
 
           <section data-panel="quotes" data-admin-only class="dashboard-panel hidden"><div><p class="text-sm font-semibold text-amber-700">Customer enquiries</p><h1 class="mt-1 text-3xl font-black tracking-tight">Quotes / Leads</h1><p class="mt-2 text-sm text-slate-500">Public quote requests and their contact details.</p></div><div class="mt-7 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"><p id="quotes-message" class="text-sm text-slate-500" role="status">Loading quote requests…</p><div class="mt-4 overflow-x-auto"><table id="quotes-table" class="hidden w-full min-w-[680px] border-collapse text-left text-sm"><thead><tr class="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500"><th class="px-3 py-3 font-semibold">Name</th><th class="px-3 py-3 font-semibold">Phone</th><th class="px-3 py-3 font-semibold">Service</th><th class="px-3 py-3 font-semibold">Details</th><th class="px-3 py-3 font-semibold">Status</th></tr></thead><tbody id="quotes-body" class="divide-y divide-slate-100"></tbody></table></div></div></section>
 
           <section data-panel="assistant" data-roles="admin,clearing_agent" class="dashboard-panel hidden"><div><p class="text-sm font-semibold text-amber-700">Document tools</p><h1 class="mt-1 text-3xl font-black tracking-tight">AI Assistant</h1><p class="mt-2 text-sm text-slate-500">Extract suggested shipping fields from pasted document text.</p></div><div class="mt-7 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"><form id="ai-form"><label for="ai-text" class="block text-sm font-semibold">Document text<textarea id="ai-text" rows="7" required minlength="20" class="mt-2 w-full rounded-lg border border-slate-300 p-3 text-sm outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-100" placeholder="Paste readable text from a shipping document…"></textarea></label><button id="ai-button" class="mt-4 rounded-lg bg-[#0a192f] px-5 py-3 text-sm font-bold text-white hover:bg-slate-700 disabled:opacity-60">Extract fields</button></form><p id="ai-message" class="mt-4 text-sm text-slate-500" role="status"></p><pre id="ai-result" class="mt-4 hidden overflow-x-auto rounded-lg bg-slate-50 p-4 text-xs leading-6 text-slate-700"></pre></div></section>
 
-          <section data-panel="settings" data-admin-only class="dashboard-panel hidden"><div><p class="text-sm font-semibold text-amber-700">Workspace preferences</p><h1 class="mt-1 text-3xl font-black tracking-tight">Settings</h1><p class="mt-2 text-sm text-slate-500">Your current staff session.</p></div><div class="mt-7 max-w-2xl rounded-xl border border-slate-200 bg-white p-6 shadow-sm"><h2 class="font-bold">Account</h2><dl class="mt-5 divide-y divide-slate-100"><div class="flex justify-between gap-4 py-3 text-sm"><dt class="text-slate-500">Name</dt><dd id="settings-name" class="font-semibold text-slate-900"></dd></div><div class="flex justify-between gap-4 py-3 text-sm"><dt class="text-slate-500">Role</dt><dd id="settings-role" class="font-semibold capitalize text-slate-900"></dd></div><div class="flex justify-between gap-4 py-3 text-sm"><dt class="text-slate-500">Session</dt><dd class="font-semibold text-emerald-700">Active</dd></div></dl></div></section>
+          <section data-panel="settings" data-admin-only class="dashboard-panel hidden"><div><p class="text-sm font-semibold text-amber-700">Company profile</p><h1 class="mt-1 text-3xl font-black tracking-tight">Public Website Settings</h1><p class="mt-2 text-sm text-slate-500">Changes here appear on the public website after you save.</p></div>
+            <form id="site-settings-form" class="mt-7 space-y-6">
+              <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"><h2 class="text-lg font-bold">Company identity</h2><div class="mt-4 grid gap-4 sm:grid-cols-2"><label class="text-sm font-semibold text-slate-700">Company name<input name="company_name" maxlength="140" class="mt-1.5 min-h-11 w-full rounded-lg border border-slate-300 px-3 text-base"></label><label class="text-sm font-semibold text-slate-700">Homepage tagline<input name="tagline" maxlength="180" class="mt-1.5 min-h-11 w-full rounded-lg border border-slate-300 px-3 text-base"></label><label class="text-sm font-semibold text-slate-700 sm:col-span-2">Mission<textarea name="mission" rows="3" maxlength="1000" class="mt-1.5 w-full rounded-lg border border-slate-300 p-3 text-base"></textarea></label><label class="text-sm font-semibold text-slate-700 sm:col-span-2">Vision<textarea name="vision" rows="3" maxlength="1000" class="mt-1.5 w-full rounded-lg border border-slate-300 p-3 text-base"></textarea></label></div></section>
+              <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"><h2 class="text-lg font-bold">Public contact information</h2><div class="mt-4 grid gap-4 sm:grid-cols-2"><label class="text-sm font-semibold text-slate-700 sm:col-span-2">Office address<textarea name="address" rows="2" maxlength="300" class="mt-1.5 w-full rounded-lg border border-slate-300 p-3 text-base"></textarea></label><label class="text-sm font-semibold text-slate-700">Phone numbers <span class="font-normal text-slate-500">(one per line)</span><textarea name="phones" rows="3" maxlength="500" placeholder="+254 700 000 000" class="mt-1.5 w-full rounded-lg border border-slate-300 p-3 text-base"></textarea></label><label class="text-sm font-semibold text-slate-700">Public email<input name="email" type="email" maxlength="254" class="mt-1.5 min-h-11 w-full rounded-lg border border-slate-300 px-3 text-base"></label></div></section>
+              <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"><div><h2 class="text-lg font-bold">Public photo gallery</h2><p class="mt-1 text-sm text-slate-500">Upload up to 12 JPG, PNG or WebP photos. The gallery appears on the public website.</p></div><label class="mt-4 inline-flex min-h-11 cursor-pointer items-center rounded-lg border border-slate-300 px-4 text-sm font-bold text-slate-700 hover:bg-slate-50">Choose photos<input id="site-photo-input" type="file" accept="image/jpeg,image/png,image/webp" multiple class="sr-only"></label><p id="site-photo-message" class="mt-3 text-sm text-slate-500" role="status"></p><div id="site-gallery-admin" class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div></section>
+              <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"><h2 class="text-lg font-bold">Admin account</h2><dl class="mt-3 grid gap-2 text-sm sm:grid-cols-3"><div><dt class="text-slate-500">Signed in as</dt><dd id="settings-name" class="font-semibold text-slate-900"></dd></div><div><dt class="text-slate-500">Role</dt><dd id="settings-role" class="font-semibold capitalize text-slate-900"></dd></div><div><dt class="text-slate-500">Session</dt><dd class="font-semibold text-emerald-700">Active</dd></div></dl></section>
+              <div class="flex flex-wrap items-center gap-4"><button id="site-settings-save" class="min-h-12 rounded-lg bg-yellow-400 px-6 font-extrabold text-[#0a192f] hover:bg-yellow-300 disabled:opacity-60">Save public settings</button><p id="site-settings-message" class="text-sm text-slate-500" role="status"></p></div>
+            </form>
+          </section>
         </main>
         <div id="create-job-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-slate-950/55 p-4" role="dialog" aria-modal="true" aria-labelledby="create-job-title">
           <div class="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl sm:p-7">
@@ -228,6 +236,7 @@
     ];
     let dashboardJobs = [];
     let currentRole = null;
+    let siteGallery = [];
     let activeMpesaCheckoutId = null;
     let activeMpesaJobId = null;
     let activeMpesaStatus = null;
@@ -334,6 +343,62 @@
         document.getElementById('stat-leads').textContent = '—';
         document.getElementById('quotes-message').textContent = error.message || 'Quote requests could not be loaded.';
       }
+      if (currentRole === 'admin') loadSiteSettings(token);
+      if (['admin', 'accounts'].includes(currentRole)) loadPayments(token);
+    }
+
+    async function loadSiteSettings(token = localStorage.getItem(TOKEN_KEY)) {
+      const message = document.getElementById('site-settings-message');
+      try {
+        const response = await fetch('/api/admin/site-settings', { headers: { Authorization: 'Bearer ' + token } });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || 'Company profile could not be loaded.');
+        const form = document.getElementById('site-settings-form');
+        ['company_name', 'tagline', 'mission', 'vision', 'address', 'email'].forEach(key => { form.elements[key].value = data[key] || ''; });
+        form.elements.phones.value = (data.phones || []).join('\n');
+        siteGallery = Array.isArray(data.gallery) ? data.gallery : [];
+        renderSiteGallery();
+        message.textContent = '';
+      } catch (error) { message.textContent = error.message || 'Company profile could not be loaded.'; }
+    }
+
+    function renderSiteGallery() {
+      const gallery = document.getElementById('site-gallery-admin');
+      gallery.replaceChildren();
+      if (!siteGallery.length) { const empty = document.createElement('p'); empty.className = 'text-sm text-slate-500'; empty.textContent = 'No company photos uploaded yet.'; gallery.appendChild(empty); return; }
+      siteGallery.forEach((photo, index) => {
+        const card = document.createElement('div'); card.className = 'overflow-hidden rounded-xl border border-slate-200 bg-slate-50';
+        const image = document.createElement('img'); image.src = photo.url; image.alt = photo.alt || ''; image.className = 'aspect-[4/3] w-full object-cover'; image.loading = 'lazy';
+        const controls = document.createElement('div'); controls.className = 'flex items-center gap-2 p-3';
+        const label = document.createElement('input'); label.value = photo.alt || ''; label.maxLength = 120; label.placeholder = 'Describe this photo'; label.setAttribute('aria-label', 'Photo description'); label.className = 'min-w-0 flex-1 rounded-md border border-slate-300 px-2 py-2 text-sm';
+        label.addEventListener('input', () => { siteGallery[index].alt = label.value; });
+        const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'rounded-md border border-red-200 px-3 py-2 text-sm font-bold text-red-700 hover:bg-red-50'; remove.textContent = 'Remove'; remove.setAttribute('aria-label', 'Remove photo');
+        remove.addEventListener('click', () => { siteGallery.splice(index, 1); renderSiteGallery(); });
+        controls.append(label, remove); card.append(image, controls); gallery.appendChild(card);
+      });
+    }
+
+    async function loadPayments(token = localStorage.getItem(TOKEN_KEY)) {
+      const message = document.getElementById('payments-message');
+      message.textContent = 'Loading payment records…';
+      try {
+        const response = await fetch('/api/payments', { headers: { Authorization: 'Bearer ' + token } });
+        const data = await response.json().catch(() => []);
+        if (!response.ok) throw new Error(data.error || 'Payment records could not be loaded.');
+        const payments = Array.isArray(data) ? data : [];
+        document.getElementById('payments-count').textContent = payments.length;
+        document.getElementById('payments-total').textContent = 'KES ' + payments.reduce((sum, payment) => sum + Number(payment.amount_kes || 0), 0).toLocaleString('en-KE');
+        document.getElementById('payments-mpesa-count').textContent = payments.filter(payment => /m-?pesa/i.test(payment.method || '')).length;
+        const body = document.getElementById('payments-body'); body.replaceChildren();
+        payments.forEach(payment => {
+          const row = document.createElement('tr');
+          const values = [new Date(payment.paid_on || payment.created_at).toLocaleDateString(), payment.job_no, payment.client_name, 'KES ' + Number(payment.amount_kes || 0).toLocaleString('en-KE'), payment.method, payment.reference || '—'];
+          values.forEach(value => { const cell = document.createElement('td'); cell.className = 'px-3 py-3 text-slate-700'; cell.textContent = value || '—'; row.appendChild(cell); });
+          const action = document.createElement('td'); action.className = 'px-3 py-3 text-right'; const open = document.createElement('button'); open.type = 'button'; open.dataset.jobOpen = payment.job_id; open.className = 'font-bold text-amber-700 hover:underline'; open.textContent = 'Open job'; action.appendChild(open); row.appendChild(action); body.appendChild(row);
+        });
+        document.getElementById('payments-table').classList.toggle('hidden', !payments.length);
+        message.textContent = payments.length ? `${payments.length} payment record${payments.length === 1 ? '' : 's'}. Use Open job to record another payment or request M-Pesa.` : 'No payments recorded yet. Open a job to add a manual payment or request M-Pesa.';
+      } catch (error) { message.textContent = error.message || 'Payment records could not be loaded.'; }
     }
 
     function fillJobsTable(bodyId, jobs) {
@@ -548,6 +613,7 @@
           renderPaymentSummary();
         }
         if (previousStatus !== 'paid') showPaymentToast(data.amount_kes || data.payment?.amount_kes);
+        loadPayments();
         button.disabled = false; button.textContent = 'Request Payment';
       } else if (data.status === 'failed') {
         setMpesaState('failed', 'Payment was not completed', data.result_description || 'The client did not complete the M-Pesa request.', false);
@@ -840,6 +906,7 @@
         activeJob.payments = [...(activeJob.payments || []), payment];
         activeJob.payment_status = payment.payment_status || activeJob.payment_status;
         renderPaymentSummary(); renderPaymentList(); form.reset();
+        loadPayments();
         message.textContent = 'Payment recorded.'; message.className = 'text-sm text-emerald-700 sm:col-span-2 lg:col-span-4';
       } catch (error) {
         message.textContent = error.message || 'The payment could not be saved.';
@@ -1073,6 +1140,53 @@
     document.getElementById('register-to-login').addEventListener('click', () => {
       registerView.classList.add('hidden');
       loginView.classList.remove('hidden');
+    });
+
+    document.getElementById('payments-refresh').addEventListener('click', () => loadPayments());
+    document.getElementById('site-settings-form').addEventListener('submit', async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const button = document.getElementById('site-settings-save');
+      const message = document.getElementById('site-settings-message');
+      const data = Object.fromEntries(new FormData(form).entries());
+      data.phones = String(data.phones || '').split(/\r?\n/).map(phone => phone.trim()).filter(Boolean);
+      data.gallery = siteGallery;
+      button.disabled = true; button.textContent = 'Saving…'; message.textContent = 'Saving public website settings…';
+      try {
+        const response = await fetch('/api/admin/site-settings', { method: 'PATCH', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + localStorage.getItem(TOKEN_KEY) }, body: JSON.stringify(data) });
+        const result = await response.json().catch(() => ({}));
+        if (response.status === 401) { showLogin(); loginError.textContent = 'Your session has expired. Please sign in again.'; loginError.classList.remove('hidden'); return; }
+        if (!response.ok) throw new Error(result.error || 'The public website settings could not be saved.');
+        siteGallery = result.gallery || [];
+        renderSiteGallery();
+        message.textContent = 'Saved. Your public website now reflects these changes.';
+      } catch (error) { message.textContent = error.message || 'The public website settings could not be saved.'; }
+      finally { button.disabled = false; button.textContent = 'Save public settings'; }
+    });
+    document.getElementById('site-photo-input').addEventListener('change', async event => {
+      const input = event.currentTarget;
+      const message = document.getElementById('site-photo-message');
+      const files = Array.from(input.files || []);
+      if (!files.length) return;
+      if (siteGallery.length + files.length > 12) { message.textContent = 'The gallery can contain up to 12 photos. Remove one before adding more.'; input.value = ''; return; }
+      message.textContent = 'Uploading photos…'; input.disabled = true;
+      try {
+        for (const file of files) {
+          if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 8 * 1024 * 1024) throw new Error('Choose JPG, PNG or WebP photos under 8 MB each.');
+          const signResponse = await fetch('/api/admin/site-media/sign', { method: 'POST', headers: { Authorization: 'Bearer ' + localStorage.getItem(TOKEN_KEY) } });
+          const signature = await signResponse.json().catch(() => ({}));
+          if (!signResponse.ok) throw new Error(signature.error || 'Photo uploads are not available right now.');
+          const uploadData = new FormData();
+          ['timestamp', 'folder', 'allowed_formats', 'transformation', 'api_key', 'signature'].forEach(key => uploadData.append(key, signature[key]));
+          uploadData.append('file', file);
+          const uploadResponse = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(signature.cloud_name)}/image/upload`, { method: 'POST', body: uploadData });
+          const uploaded = await uploadResponse.json().catch(() => ({}));
+          if (!uploadResponse.ok || !uploaded.secure_url || !String(uploaded.public_id || '').startsWith('alkabar/site/')) throw new Error(uploaded.error?.message || 'A photo could not be uploaded. Please try again.');
+          siteGallery.push({ url: uploaded.secure_url, alt: file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ') });
+        }
+        renderSiteGallery(); message.textContent = 'Upload complete. Add descriptions if needed, then save public settings to publish.';
+      } catch (error) { message.textContent = error.message || 'Photo upload failed.'; }
+      finally { input.disabled = false; input.value = ''; }
     });
 
     document.getElementById('logout-button').addEventListener('click', showLogin);

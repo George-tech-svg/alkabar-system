@@ -145,6 +145,14 @@ from (values
 ) as seed(name, description, icon, sort_order)
 where not exists (select 1 from services);
 
+-- Public company profile, edited from the admin Settings screen.
+create table if not exists site_settings (
+  id boolean primary key default true check (id = true),
+  content jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+insert into site_settings(id, content) values (true, '{}'::jsonb) on conflict (id) do nothing;
+
 create table if not exists audit_log (
   id bigserial primary key,
   user_id uuid, action text not null, entity text, entity_id text,

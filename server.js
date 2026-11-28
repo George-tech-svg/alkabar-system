@@ -38,6 +38,42 @@ app.get("/api/public/services", wrap(async (q, s) => {
   const r = await db.query("select id,name,description,icon from services where active=true order by sort_order,name");
   s.json(r.rows);
 }));
+const DEFAULT_SITE_SETTINGS = {
+  company_name: "ALKABAR OASIS INVESTMENT LTD", tagline: "Your gateway to global trade",
+  mission: "To move cargo safely and efficiently by making trade and customs clearance simpler for every client.",
+  vision: "To be a trusted East African partner connecting businesses to global markets.",
+  address: "Uganda Property Building, Moi Avenue, Mombasa, Kenya", phones: [], email: "",
+  gallery: []
+};
+const publicSiteSettings = async () => {
+  const result = await db.query("select content from site_settings where id=true");
+  return { ...DEFAULT_SITE_SETTINGS, ...(result.rows[0]?.content || {}) };
+};
+app.get("/api/public/settings", wrap(async (q, s) => s.json(await publicSiteSettings())));
+app.get("/api/admin/site-settings", auth("admin"), wrap(async (q, s) => s.json(await publicSiteSettings())));
+app.patch("/api/admin/site-settings", auth("admin"), wrap(async (q, s) => {
+  const body = q.body || {};
+  const stringField = (key, max) => String(body[key] ?? "").trim().slice(0, max);
+  const phones = Array.isArray(body.phones) ? body.phones.map(value => String(value).trim().slice(0, 60)).filter(Boolean).slice(0, 8) : [];
+  const gallery = Array.isArray(body.gallery) ? body.gallery.slice(0, 12).map(item => ({
+    url: String(item?.url || ""), alt: String(item?.alt || "Company photo").trim().slice(0, 120)
+  })) : [];
+  const validImageUrl = value => /^https:\/\/res\.cloudinary\.com\/[a-zA-Z0-9_-]+\/image\/upload\//.test(value);
+  if (gallery.some(item => !validImageUrl(item.url))) return s.status(400).json({ error: "Photos must be uploaded to the company media library." });
+  const settings = {
+    company_name: stringField("company_name", 140) || DEFAULT_SITE_SETTINGS.company_name,
+    tagline: stringField("tagline", 180), mission: stringField("mission", 1000), vision: stringField("vision", 1000),
+    address: stringField("address", 300), phones, email: stringField("email", 254), gallery
+  };
+  const result = await db.query("insert into site_settings(id,content,updated_at) values(true,$1,now()) on conflict(id) do update set content=excluded.content,updated_at=now() returning content", [settings]);
+  await log(q, "update", "site_settings", "public", { gallery_count: gallery.length });
+  s.json({ ...DEFAULT_SITE_SETTINGS, ...result.rows[0].content });
+}));
+app.post("/api/admin/site-media/sign", auth("admin"), wrap(async (q, s) => {
+  if (!process.env.CLOUDINARY_CLOUD_NAME || !process.env.CLOUDINARY_API_KEY || !process.env.CLOUDINARY_API_SECRET) return s.status(503).json({ error: "Photo uploads are not configured yet." });
+  const p = { timestamp: Math.round(Date.now() / 1e3), folder: "alkabar/site", allowed_formats: "jpg,jpeg,png,webp", transformation: "c_limit,w_1800,h_1400,q_auto,f_auto" };
+  s.json({ ...p, signature: cloudinary.utils.api_sign_request(p, process.env.CLOUDINARY_API_SECRET), api_key: process.env.CLOUDINARY_API_KEY, cloud_name: process.env.CLOUDINARY_CLOUD_NAME });
+}));
 
 // ---- Sign in
 app.post("/api/login", rate({ windowMs: 15 * 60e3, max: 10 }), wrap(async (q, s) => {
@@ -172,6 +208,12 @@ function jobForRole(job, role) {
 app.get("/api/jobs", auth("admin", "clearing_agent", "accounts"), wrap(async (q, s) => {
   const jobs = (await db.query(J + " order by j.created_at desc limit 500")).rows;
   s.json(jobs.map(job => jobForRole(job, q.user.role)));
+}));
+
+app.get("/api/payments", auth("admin", "accounts"), wrap(async (q, s) => {
+  const result = await db.query(`select p.id,p.job_id,p.amount_kes,p.method,p.reference,p.paid_on,p.created_at,
+    j.job_no,j.client_name,j.cargo from payments p join jobs j on j.id=p.job_id order by p.created_at desc limit 500`);
+  s.json(result.rows);
 }));
 app.get("/api/jobs/:id", auth("admin", "clearing_agent", "accounts"), wrap(async (q, s) => {
   const r = await db.query(J + " where j.id=$1", [q.params.id]);
