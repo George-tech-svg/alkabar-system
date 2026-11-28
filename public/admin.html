@@ -116,9 +116,9 @@
         <nav class="space-y-1 px-3" aria-label="Admin navigation">
           <button data-view="overview" class="nav-item flex w-full items-center gap-3 rounded-lg bg-white/10 px-3 py-3 text-left text-sm font-semibold text-yellow-300"><span class="w-6 text-center text-lg" aria-hidden="true">▦</span>Overview</button>
           <button data-view="jobs" class="nav-item flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white"><span class="w-6 text-center text-lg" aria-hidden="true">▤</span>Jobs</button>
-          <button data-view="payments" data-roles="admin,accounts" class="nav-item flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white"><span class="w-6 text-center text-lg" aria-hidden="true">◉</span>Payments</button>
-          <button data-view="quotes" data-admin-only class="nav-item flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white"><span class="w-6 text-center text-lg" aria-hidden="true">♧</span>Quotes / Leads</button>
-          <button data-view="assistant" data-roles="admin,clearing_agent" class="nav-item flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white"><span class="w-6 text-center text-lg" aria-hidden="true">✧</span>AI Assistant</button>
+          <button data-view="payments" data-roles="admin,manager,accountant,accounts" class="nav-item flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white"><span class="w-6 text-center text-lg" aria-hidden="true">◉</span>Payments</button>
+          <button data-view="quotes" data-roles="admin,manager" class="nav-item flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white"><span class="w-6 text-center text-lg" aria-hidden="true">♧</span>Quotes / Leads</button>
+          <button data-view="assistant" data-roles="admin,manager,clerk,clearing_agent" class="nav-item flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white"><span class="w-6 text-center text-lg" aria-hidden="true">✧</span>AI Assistant</button>
           <button data-view="settings" data-admin-only class="nav-item flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white"><span class="w-6 text-center text-lg" aria-hidden="true">⚙</span>Settings</button>
         </nav>
         <div class="mt-auto border-t border-white/10 p-4"><a href="/" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-slate-400 transition hover:bg-white/5 hover:text-white"><span class="w-6 text-center" aria-hidden="true">↗</span>View public website</a></div>
@@ -155,24 +155,26 @@
           </section>
 
           <section data-panel="jobs" class="dashboard-panel hidden">
-            <div class="flex flex-wrap items-end justify-between gap-4"><div><p class="text-sm font-semibold text-amber-700">Operations</p><h1 class="mt-1 text-3xl font-black tracking-tight">Jobs</h1><p class="mt-2 text-sm text-slate-500">Shipment records and free-days deadlines.</p></div><button id="create-job-open" data-roles="admin,clearing_agent" class="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#0a192f] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-slate-700"><span class="text-lg leading-none">+</span> Create New Job</button></div>
+            <div class="flex flex-wrap items-end justify-between gap-4"><div><p class="text-sm font-semibold text-amber-700">Operations</p><h1 class="mt-1 text-3xl font-black tracking-tight">Jobs</h1><p class="mt-2 text-sm text-slate-500">Shipment records and free-days deadlines.</p></div><button id="create-job-open" data-roles="admin,manager,clerk,clearing_agent" class="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#0a192f] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-slate-700"><span class="text-lg leading-none">+</span> Create New Job</button></div>
             <div class="mt-7 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-7"><p id="jobs-all-message" class="mb-4 text-sm text-slate-500" role="status">Loading shipments…</p>
-              <div class="hidden overflow-x-auto md:block"><table id="jobs-all-table" class="hidden w-full min-w-[1050px] border-collapse text-left text-sm"><thead><tr class="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500"><th class="px-3 py-3 font-semibold">Job No</th><th class="px-3 py-3 font-semibold">Client</th><th class="px-3 py-3 font-semibold">Cargo</th><th class="px-3 py-3 font-semibold">Stage</th><th class="px-3 py-3 font-semibold">Free Days End</th><th data-roles="admin,accounts" class="px-3 py-3 font-semibold">Total Fee</th><th class="px-3 py-3 text-right font-semibold">Action</th></tr></thead><tbody id="jobs-all-body" class="divide-y divide-slate-100"></tbody></table></div>
+              <div class="hidden overflow-x-auto md:block"><table id="jobs-all-table" class="hidden w-full min-w-[1050px] border-collapse text-left text-sm"><thead><tr class="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500"><th class="px-3 py-3 font-semibold">Job No</th><th class="px-3 py-3 font-semibold">Client</th><th class="px-3 py-3 font-semibold">Cargo</th><th class="px-3 py-3 font-semibold">Stage</th><th class="px-3 py-3 font-semibold">Free Days End</th><th data-roles="admin,manager,accountant,accounts" class="px-3 py-3 font-semibold">Total Fee</th><th class="px-3 py-3 text-right font-semibold">Action</th></tr></thead><tbody id="jobs-all-body" class="divide-y divide-slate-100"></tbody></table></div>
               <div id="jobs-cards" class="space-y-3 md:hidden"></div>
             </div>
           </section>
 
           <section data-panel="payments" class="dashboard-panel hidden"><div class="flex flex-wrap items-end justify-between gap-4"><div><p class="text-sm font-semibold text-amber-700">Finance</p><h1 class="mt-1 text-3xl font-black tracking-tight">Payments</h1><p class="mt-2 text-sm text-slate-500">Review manual and M-Pesa receipts across all shipments.</p></div><button id="payments-refresh" class="min-h-10 rounded-lg border border-slate-300 bg-white px-4 text-sm font-bold text-slate-700 hover:bg-slate-50">Refresh</button></div><div class="mt-6 grid gap-4 sm:grid-cols-3"><article class="rounded-xl border border-slate-200 bg-white p-5"><p class="text-sm text-slate-500">Payments recorded</p><p id="payments-count" class="mt-2 text-2xl font-black">—</p></article><article class="rounded-xl border border-slate-200 bg-white p-5"><p class="text-sm text-slate-500">Total received</p><p id="payments-total" class="mt-2 text-2xl font-black">—</p></article><article class="rounded-xl border border-slate-200 bg-white p-5"><p class="text-sm text-slate-500">M-Pesa receipts</p><p id="payments-mpesa-count" class="mt-2 text-2xl font-black">—</p></article></div><div class="mt-6 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6"><p id="payments-message" class="text-sm text-slate-500" role="status">Loading payments…</p><div class="mt-3 overflow-x-auto"><table id="payments-table" class="hidden w-full min-w-[760px] text-left text-sm"><thead><tr class="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500"><th class="px-3 py-3">Date</th><th class="px-3 py-3">Job</th><th class="px-3 py-3">Client</th><th class="px-3 py-3">Amount</th><th class="px-3 py-3">Method</th><th class="px-3 py-3">Reference</th><th class="px-3 py-3"></th></tr></thead><tbody id="payments-body" class="divide-y divide-slate-100"></tbody></table></div></div></section>
 
-          <section data-panel="quotes" data-admin-only class="dashboard-panel hidden"><div><p class="text-sm font-semibold text-amber-700">Customer enquiries</p><h1 class="mt-1 text-3xl font-black tracking-tight">Quotes / Leads</h1><p class="mt-2 text-sm text-slate-500">Public quote requests and their contact details.</p></div><div class="mt-7 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"><p id="quotes-message" class="text-sm text-slate-500" role="status">Loading quote requests…</p><div class="mt-4 overflow-x-auto"><table id="quotes-table" class="hidden w-full min-w-[680px] border-collapse text-left text-sm"><thead><tr class="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500"><th class="px-3 py-3 font-semibold">Name</th><th class="px-3 py-3 font-semibold">Phone</th><th class="px-3 py-3 font-semibold">Service</th><th class="px-3 py-3 font-semibold">Details</th><th class="px-3 py-3 font-semibold">Status</th></tr></thead><tbody id="quotes-body" class="divide-y divide-slate-100"></tbody></table></div></div></section>
+          <section data-panel="quotes" data-roles="admin,manager" class="dashboard-panel hidden"><div><p class="text-sm font-semibold text-amber-700">Customer enquiries</p><h1 class="mt-1 text-3xl font-black tracking-tight">Quotes / Leads</h1><p class="mt-2 text-sm text-slate-500">Move each request through contact, quote and acceptance. Accepted quotes can be converted to jobs.</p></div><div class="mt-7 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"><p id="quotes-message" class="text-sm text-slate-500" role="status">Loading quote requests…</p><div class="mt-4 overflow-x-auto"><table id="quotes-table" class="hidden w-full min-w-[1080px] border-collapse text-left text-sm"><thead><tr class="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500"><th class="px-3 py-3 font-semibold">Received</th><th class="px-3 py-3 font-semibold">Contact</th><th class="px-3 py-3 font-semibold">Shipment brief</th><th class="px-3 py-3 font-semibold">Stage</th><th class="px-3 py-3 font-semibold">Quote (KES)</th><th class="px-3 py-3 font-semibold">Lost reason</th><th class="px-3 py-3 font-semibold">Action</th></tr></thead><tbody id="quotes-body" class="divide-y divide-slate-100"></tbody></table></div></div></section>
 
-          <section data-panel="assistant" data-roles="admin,clearing_agent" class="dashboard-panel hidden"><div><p class="text-sm font-semibold text-amber-700">Document tools</p><h1 class="mt-1 text-3xl font-black tracking-tight">AI Assistant</h1><p class="mt-2 text-sm text-slate-500">Extract suggested shipping fields from pasted document text.</p></div><div class="mt-7 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"><form id="ai-form"><label for="ai-text" class="block text-sm font-semibold">Document text<textarea id="ai-text" rows="7" required minlength="20" class="mt-2 w-full rounded-lg border border-slate-300 p-3 text-sm outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-100" placeholder="Paste readable text from a shipping document…"></textarea></label><button id="ai-button" class="mt-4 rounded-lg bg-[#0a192f] px-5 py-3 text-sm font-bold text-white hover:bg-slate-700 disabled:opacity-60">Extract fields</button></form><p id="ai-message" class="mt-4 text-sm text-slate-500" role="status"></p><pre id="ai-result" class="mt-4 hidden overflow-x-auto rounded-lg bg-slate-50 p-4 text-xs leading-6 text-slate-700"></pre></div></section>
+          <section data-panel="assistant" data-roles="admin,manager,clerk,clearing_agent" class="dashboard-panel hidden"><div><p class="text-sm font-semibold text-amber-700">Document tools</p><h1 class="mt-1 text-3xl font-black tracking-tight">AI Assistant</h1><p class="mt-2 text-sm text-slate-500">Extract suggested shipping fields from pasted document text.</p></div><div class="mt-7 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"><form id="ai-form"><label for="ai-text" class="block text-sm font-semibold">Document text<textarea id="ai-text" rows="7" required minlength="20" class="mt-2 w-full rounded-lg border border-slate-300 p-3 text-sm outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-100" placeholder="Paste readable text from a shipping document…"></textarea></label><button id="ai-button" class="mt-4 rounded-lg bg-[#0a192f] px-5 py-3 text-sm font-bold text-white hover:bg-slate-700 disabled:opacity-60">Extract fields</button></form><p id="ai-message" class="mt-4 text-sm text-slate-500" role="status"></p><pre id="ai-result" class="mt-4 hidden overflow-x-auto rounded-lg bg-slate-50 p-4 text-xs leading-6 text-slate-700"></pre></div></section>
 
           <section data-panel="settings" data-admin-only class="dashboard-panel hidden"><div><p class="text-sm font-semibold text-amber-700">Company profile</p><h1 class="mt-1 text-3xl font-black tracking-tight">Public Website Settings</h1><p class="mt-2 text-sm text-slate-500">Changes here appear on the public website after you save.</p></div>
             <form id="site-settings-form" class="mt-7 space-y-6">
               <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"><h2 class="text-lg font-bold">Company identity</h2><div class="mt-4 grid gap-4 sm:grid-cols-2"><label class="text-sm font-semibold text-slate-700">Company name<input name="company_name" maxlength="140" class="mt-1.5 min-h-11 w-full rounded-lg border border-slate-300 px-3 text-base"></label><label class="text-sm font-semibold text-slate-700">Homepage tagline<input name="tagline" maxlength="180" class="mt-1.5 min-h-11 w-full rounded-lg border border-slate-300 px-3 text-base"></label><label class="text-sm font-semibold text-slate-700 sm:col-span-2">Mission<textarea name="mission" rows="3" maxlength="1000" class="mt-1.5 w-full rounded-lg border border-slate-300 p-3 text-base"></textarea></label><label class="text-sm font-semibold text-slate-700 sm:col-span-2">Vision<textarea name="vision" rows="3" maxlength="1000" class="mt-1.5 w-full rounded-lg border border-slate-300 p-3 text-base"></textarea></label></div></section>
-              <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"><h2 class="text-lg font-bold">Public contact information</h2><div class="mt-4 grid gap-4 sm:grid-cols-2"><label class="text-sm font-semibold text-slate-700 sm:col-span-2">Office address<textarea name="address" rows="2" maxlength="300" class="mt-1.5 w-full rounded-lg border border-slate-300 p-3 text-base"></textarea></label><label class="text-sm font-semibold text-slate-700">Phone numbers <span class="font-normal text-slate-500">(one per line)</span><textarea name="phones" rows="3" maxlength="500" placeholder="+254 700 000 000" class="mt-1.5 w-full rounded-lg border border-slate-300 p-3 text-base"></textarea></label><label class="text-sm font-semibold text-slate-700">Public email<input name="email" type="email" maxlength="254" class="mt-1.5 min-h-11 w-full rounded-lg border border-slate-300 px-3 text-base"></label></div></section>
+              <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"><h2 class="text-lg font-bold">Public contact information</h2><div class="mt-4 grid gap-4 sm:grid-cols-2"><label class="text-sm font-semibold text-slate-700 sm:col-span-2">Office address<textarea name="address" rows="2" maxlength="300" class="mt-1.5 w-full rounded-lg border border-slate-300 p-3 text-base"></textarea></label><label class="text-sm font-semibold text-slate-700">Phone numbers <span class="font-normal text-slate-500">(one per line)</span><textarea name="phones" rows="3" maxlength="500" placeholder="+254 700 000 000" class="mt-1.5 w-full rounded-lg border border-slate-300 p-3 text-base"></textarea></label><label class="text-sm font-semibold text-slate-700">Public email<input name="email" type="email" maxlength="254" class="mt-1.5 min-h-11 w-full rounded-lg border border-slate-300 px-3 text-base"></label><label class="text-sm font-semibold text-slate-700">WhatsApp number<input name="whatsapp" type="tel" maxlength="60" placeholder="+254 700 000 000" class="mt-1.5 min-h-11 w-full rounded-lg border border-slate-300 px-3 text-base"></label><label class="text-sm font-semibold text-slate-700">Opening hours<input name="opening_hours" maxlength="200" placeholder="Mon–Fri, 8:00 am–5:00 pm" class="mt-1.5 min-h-11 w-full rounded-lg border border-slate-300 px-3 text-base"></label></div></section>
               <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"><div><h2 class="text-lg font-bold">Public photo gallery</h2><p class="mt-1 text-sm text-slate-500">Upload up to 12 JPG, PNG or WebP photos. The gallery appears on the public website.</p></div><label class="mt-4 inline-flex min-h-11 cursor-pointer items-center rounded-lg border border-slate-300 px-4 text-sm font-bold text-slate-700 hover:bg-slate-50">Choose photos<input id="site-photo-input" type="file" accept="image/jpeg,image/png,image/webp" multiple class="sr-only"></label><p id="site-photo-message" class="mt-3 text-sm text-slate-500" role="status"></p><div id="site-gallery-admin" class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div></section>
+              <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"><div><h2 class="text-lg font-bold">Service catalogue and standard rates</h2><p class="mt-1 text-sm text-slate-500">Active services appear on the public site and quote form. Standard rates help staff prepare quotes.</p></div><div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5"><label class="text-xs font-bold text-slate-600">Service name<input id="new-service-name" maxlength="120" class="mt-1.5 min-h-10 w-full rounded-md border border-slate-300 px-2 text-sm font-normal"></label><label class="text-xs font-bold text-slate-600">Icon<input id="new-service-icon" value="🚢" maxlength="12" class="mt-1.5 min-h-10 w-full rounded-md border border-slate-300 px-2 text-sm font-normal"></label><label class="text-xs font-bold text-slate-600">Standard fee (KES)<input id="new-service-fee" type="number" min="0" step="0.01" value="0" class="mt-1.5 min-h-10 w-full rounded-md border border-slate-300 px-2 text-sm font-normal"></label><label class="text-xs font-bold text-slate-600 lg:col-span-2">Sort order<input id="new-service-order" type="number" min="0" step="1" value="10" class="mt-1.5 min-h-10 w-full rounded-md border border-slate-300 px-2 text-sm font-normal"></label><label class="text-xs font-bold text-slate-600 sm:col-span-2 lg:col-span-5">Plain service description<input id="new-service-description" maxlength="1000" class="mt-1.5 min-h-10 w-full rounded-md border border-slate-300 px-2 text-sm font-normal"></label></div><button id="add-service-button" type="button" class="mt-3 min-h-10 rounded-lg bg-[#0a192f] px-4 text-sm font-bold text-white hover:bg-slate-700">Add service</button><p id="service-admin-message" class="mt-3 text-sm text-slate-500" role="status"></p><div id="service-admin-list" class="mt-4 space-y-3"></div></section>
+              <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"><h2 class="text-lg font-bold">People and roles</h2><p class="mt-1 text-sm text-slate-500">Create staff accounts, change roles, or disable access. Existing records remain attributed to each person.</p><div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5"><label class="text-xs font-bold text-slate-600">Full name<input id="new-user-name" maxlength="100" class="mt-1.5 min-h-10 w-full rounded-md border border-slate-300 px-2 text-sm font-normal"></label><label class="text-xs font-bold text-slate-600">Work email<input id="new-user-email" type="email" maxlength="254" class="mt-1.5 min-h-10 w-full rounded-md border border-slate-300 px-2 text-sm font-normal"></label><label class="text-xs font-bold text-slate-600">Phone<input id="new-user-phone" type="tel" maxlength="60" class="mt-1.5 min-h-10 w-full rounded-md border border-slate-300 px-2 text-sm font-normal"></label><label class="text-xs font-bold text-slate-600">Role<select id="new-user-role" class="mt-1.5 min-h-10 w-full rounded-md border border-slate-300 bg-white px-2 text-sm font-normal"><option value="manager">Manager</option><option value="clerk">Clerk</option><option value="accountant">Accountant</option><option value="clearing_agent">Clearing agent (legacy)</option><option value="accounts">Accounts (legacy)</option></select></label><label class="text-xs font-bold text-slate-600">Temporary password<input id="new-user-password" type="password" minlength="12" autocomplete="new-password" class="mt-1.5 min-h-10 w-full rounded-md border border-slate-300 px-2 text-sm font-normal"></label></div><button id="add-user-button" type="button" class="mt-3 min-h-10 rounded-lg bg-[#0a192f] px-4 text-sm font-bold text-white hover:bg-slate-700">Create staff account</button><p id="users-admin-message" class="mt-3 text-sm text-slate-500" role="status"></p><div id="users-admin-list" class="mt-4 space-y-3"></div></section>
               <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"><h2 class="text-lg font-bold">Admin account</h2><dl class="mt-3 grid gap-2 text-sm sm:grid-cols-3"><div><dt class="text-slate-500">Signed in as</dt><dd id="settings-name" class="font-semibold text-slate-900"></dd></div><div><dt class="text-slate-500">Role</dt><dd id="settings-role" class="font-semibold capitalize text-slate-900"></dd></div><div><dt class="text-slate-500">Session</dt><dd class="font-semibold text-emerald-700">Active</dd></div></dl></section>
               <div class="flex flex-wrap items-center gap-4"><button id="site-settings-save" class="min-h-12 rounded-lg bg-yellow-400 px-6 font-extrabold text-[#0a192f] hover:bg-yellow-300 disabled:opacity-60">Save public settings</button><p id="site-settings-message" class="text-sm text-slate-500" role="status"></p></div>
             </form>
@@ -187,8 +189,8 @@
               <label class="text-sm font-semibold text-slate-700 sm:col-span-2">Cargo<input name="cargo" required maxlength="500" class="mt-1.5 min-h-11 w-full rounded-lg border border-slate-300 px-3 text-base outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-100"></label>
               <label class="text-sm font-semibold text-slate-700">Container Ref<input name="container_ref" maxlength="100" class="mt-1.5 min-h-11 w-full rounded-lg border border-slate-300 px-3 text-base outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-100"></label>
               <label class="text-sm font-semibold text-slate-700">Route<input name="route" maxlength="250" placeholder="e.g. Mombasa → Nairobi" class="mt-1.5 min-h-11 w-full rounded-lg border border-slate-300 px-3 text-base outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-100"></label>
-              <label data-admin-only class="text-sm font-semibold text-slate-700">Fee (KES)<input name="fee_kes" type="number" min="0" step="0.01" value="0" class="mt-1.5 min-h-11 w-full rounded-lg border border-slate-300 px-3 text-base outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-100"></label>
-              <label data-admin-only class="text-sm font-semibold text-slate-700">Duty (KES)<input name="duty_kes" type="number" min="0" step="0.01" value="0" class="mt-1.5 min-h-11 w-full rounded-lg border border-slate-300 px-3 text-base outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-100"></label>
+              <label data-roles="admin,manager" class="text-sm font-semibold text-slate-700">Fee (KES)<input name="fee_kes" type="number" min="0" step="0.01" value="0" class="mt-1.5 min-h-11 w-full rounded-lg border border-slate-300 px-3 text-base outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-100"></label>
+              <label data-roles="admin,manager" class="text-sm font-semibold text-slate-700">Duty (KES)<input name="duty_kes" type="number" min="0" step="0.01" value="0" class="mt-1.5 min-h-11 w-full rounded-lg border border-slate-300 px-3 text-base outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-100"></label>
               <p id="create-job-error" class="hidden sm:col-span-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-700" role="alert"></p>
               <div class="flex flex-col-reverse gap-3 border-t border-slate-100 pt-4 sm:col-span-2 sm:flex-row sm:justify-end"><button type="button" data-close-modal="create-job-modal" class="min-h-11 rounded-lg border border-slate-300 px-5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cancel</button><button id="create-job-submit" class="min-h-11 rounded-lg bg-yellow-400 px-5 text-sm font-extrabold text-[#0a192f] hover:bg-yellow-300 disabled:opacity-60">Create Job</button></div>
             </form>
@@ -198,14 +200,14 @@
           <div class="ml-auto flex h-full w-full max-w-5xl flex-col overflow-y-auto bg-[#f8fafc] shadow-2xl">
             <div class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-slate-200 bg-white px-5 py-4 sm:px-8"><div><p class="text-xs font-bold uppercase tracking-[.18em] text-amber-700">Shipment record</p><h2 id="job-detail-title" class="mt-1 text-2xl font-black text-slate-900">Loading job…</h2><p id="job-detail-subtitle" class="mt-1 text-sm text-slate-500"></p></div><button type="button" data-close-modal="job-detail-modal" class="grid h-10 w-10 shrink-0 place-items-center rounded-lg text-2xl text-slate-500 hover:bg-slate-100" aria-label="Close job details">×</button></div>
             <div class="space-y-6 p-4 sm:p-7">
-              <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><div class="flex flex-wrap items-center justify-between gap-3"><div><h3 class="font-bold text-slate-900">Shipment progress</h3><p id="stage-summary" class="mt-1 text-sm text-slate-500"></p></div><button id="advance-stage-btn" data-roles="admin,clearing_agent" class="min-h-10 rounded-lg bg-[#0a192f] px-4 text-sm font-bold text-white hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-50">Advance Stage</button></div><ol id="stage-tracker" class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"></ol><p id="stage-error" class="mt-3 hidden text-sm text-red-700" role="alert"></p></section>
-              <section data-roles="admin,clearing_agent" class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><div><h3 class="font-bold text-slate-900">AI Extractor</h3><p class="mt-1 text-sm text-slate-500">Paste text from a Bill of Lading or other shipping document. Review every suggestion before saving.</p></div><form id="job-ai-extract-form" class="mt-4"><label for="job-ai-text" class="block text-xs font-bold text-slate-600">Document text<textarea id="job-ai-text" name="text" rows="5" required minlength="20" class="mt-1.5 w-full rounded-lg border border-slate-300 p-3 text-sm font-normal text-slate-900 outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-100" placeholder="Paste the document text here…"></textarea></label><button id="job-ai-extract-button" class="mt-3 min-h-10 rounded-lg bg-[#0a192f] px-4 text-sm font-bold text-white hover:bg-slate-700 disabled:opacity-50">Extract Fields</button></form><p id="job-ai-message" class="mt-3 hidden text-sm" role="status"></p><form id="job-ai-confirm-form" class="mt-4 hidden"><div id="job-ai-fields" class="grid gap-4 sm:grid-cols-2"></div><div class="mt-5 flex flex-col-reverse justify-end gap-3 border-t border-slate-100 pt-4 sm:flex-row"><button id="job-ai-confirm-button" class="min-h-11 rounded-lg bg-yellow-400 px-5 text-sm font-extrabold text-[#0a192f] hover:bg-yellow-300 disabled:opacity-50">Confirm &amp; Update Job</button></div></form></section>
-              <section data-roles="admin,accounts" class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><div class="flex flex-wrap items-start justify-between gap-3"><div><h3 class="font-bold text-slate-900">Payments</h3><p class="mt-1 text-sm text-slate-500">Fees and recorded payments for this job.</p></div><span id="job-payment-status" class="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600">Unpaid</span></div><div class="mt-4 grid gap-3 sm:grid-cols-3"><div class="rounded-lg bg-slate-50 p-4"><p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Fee</p><p id="job-total-fee" class="mt-1 text-xl font-extrabold text-slate-900">—</p></div><div class="rounded-lg bg-emerald-50 p-4"><p class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Paid Amount</p><p id="job-paid-amount" class="mt-1 text-xl font-extrabold text-emerald-800">—</p></div><div class="rounded-lg bg-amber-50 p-4"><p class="text-xs font-semibold uppercase tracking-wider text-amber-700">Balance</p><p id="job-balance" class="mt-1 text-xl font-extrabold text-amber-900">—</p></div></div>
+              <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><div class="flex flex-wrap items-center justify-between gap-3"><div><h3 class="font-bold text-slate-900">Shipment progress</h3><p id="stage-summary" class="mt-1 text-sm text-slate-500"></p></div><button id="advance-stage-btn" data-roles="admin,manager,clerk,clearing_agent" class="min-h-10 rounded-lg bg-[#0a192f] px-4 text-sm font-bold text-white hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-50">Advance Stage</button></div><ol id="stage-tracker" class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"></ol><p id="stage-error" class="mt-3 hidden text-sm text-red-700" role="alert"></p></section>
+              <section data-roles="admin,manager,clerk,clearing_agent" class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><div><h3 class="font-bold text-slate-900">AI Extractor</h3><p class="mt-1 text-sm text-slate-500">Paste text from a Bill of Lading or other shipping document. Review every suggestion before saving.</p></div><form id="job-ai-extract-form" class="mt-4"><label for="job-ai-text" class="block text-xs font-bold text-slate-600">Document text<textarea id="job-ai-text" name="text" rows="5" required minlength="20" class="mt-1.5 w-full rounded-lg border border-slate-300 p-3 text-sm font-normal text-slate-900 outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-100" placeholder="Paste the document text here…"></textarea></label><button id="job-ai-extract-button" class="mt-3 min-h-10 rounded-lg bg-[#0a192f] px-4 text-sm font-bold text-white hover:bg-slate-700 disabled:opacity-50">Extract Fields</button></form><p id="job-ai-message" class="mt-3 hidden text-sm" role="status"></p><form id="job-ai-confirm-form" class="mt-4 hidden"><div id="job-ai-fields" class="grid gap-4 sm:grid-cols-2"></div><div class="mt-5 flex flex-col-reverse justify-end gap-3 border-t border-slate-100 pt-4 sm:flex-row"><button id="job-ai-confirm-button" class="min-h-11 rounded-lg bg-yellow-400 px-5 text-sm font-extrabold text-[#0a192f] hover:bg-yellow-300 disabled:opacity-50">Confirm &amp; Update Job</button></div></form></section>
+              <section data-roles="admin,manager,accountant,accounts" class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><div class="flex flex-wrap items-start justify-between gap-3"><div><h3 class="font-bold text-slate-900">Payments</h3><p class="mt-1 text-sm text-slate-500">Fees and recorded payments for this job.</p></div><span id="job-payment-status" class="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600">Unpaid</span></div><div class="mt-4 grid gap-3 sm:grid-cols-3"><div class="rounded-lg bg-slate-50 p-4"><p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Fee</p><p id="job-total-fee" class="mt-1 text-xl font-extrabold text-slate-900">—</p></div><div class="rounded-lg bg-emerald-50 p-4"><p class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Paid Amount</p><p id="job-paid-amount" class="mt-1 text-xl font-extrabold text-emerald-800">—</p></div><div class="rounded-lg bg-amber-50 p-4"><p class="text-xs font-semibold uppercase tracking-wider text-amber-700">Balance</p><p id="job-balance" class="mt-1 text-xl font-extrabold text-amber-900">—</p></div></div>
                 <form id="payment-form" class="mt-5 grid gap-3 rounded-lg border border-slate-200 p-4 sm:grid-cols-2 lg:grid-cols-4"><label class="text-xs font-bold text-slate-600">Amount (KES)<input name="amount_kes" type="number" min="0.01" step="0.01" required class="mt-1.5 min-h-10 w-full rounded-md border border-slate-300 px-3 text-sm font-normal text-slate-900 focus:border-amber-500 focus:outline-none"></label><label class="text-xs font-bold text-slate-600">Method<select name="method" class="mt-1.5 min-h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm font-normal text-slate-900 focus:border-amber-500 focus:outline-none"><option>M-Pesa</option><option>Bank Transfer</option><option>Cash</option><option>Other</option></select></label><label class="text-xs font-bold text-slate-600">Reference<input name="reference" maxlength="200" class="mt-1.5 min-h-10 w-full rounded-md border border-slate-300 px-3 text-sm font-normal text-slate-900 focus:border-amber-500 focus:outline-none"></label><button id="payment-submit" class="self-end rounded-md bg-emerald-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-emerald-800 disabled:opacity-50">Add Payment</button><p id="payment-message" class="hidden text-sm sm:col-span-2 lg:col-span-4" role="status"></p></form>
                 <form id="mpesa-form" class="mt-4 flex flex-col gap-3 rounded-lg border border-green-200 bg-green-50/70 p-4 sm:flex-row sm:items-end"><label class="flex-1 text-xs font-bold text-slate-700">Request M-Pesa Payment · Amount (KES)<input name="amount_kes" type="number" min="1" step="1" required class="mt-1.5 min-h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm font-normal text-slate-900 focus:border-green-600 focus:outline-none"></label><button id="mpesa-submit" class="min-h-10 rounded-md bg-green-700 px-4 text-sm font-bold text-white hover:bg-green-800 disabled:cursor-wait disabled:opacity-50">Request Payment</button></form><div id="mpesa-state" class="mt-3 hidden rounded-lg border border-green-200 bg-green-50 p-4" role="status" aria-live="polite"><div class="flex items-start gap-3"><svg id="mpesa-spinner" class="mt-0.5 h-5 w-5 shrink-0 animate-spin text-green-700" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v4a4 4 0 0 0-4 4H4z"></path></svg><div><p id="mpesa-state-title" class="text-sm font-bold text-green-900">Waiting for PIN…</p><p id="mpesa-state-detail" class="mt-1 break-words text-xs leading-5 text-green-800"></p></div></div></div>
                 <div><h4 class="text-sm font-bold text-slate-800">Payment history</h4><ul id="payment-list" class="mt-2 divide-y divide-slate-100"></ul></div>
               </section>
-              <section data-roles="admin,clearing_agent" class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><div><h3 class="font-bold text-slate-900">Documents</h3><p class="mt-1 text-sm text-slate-500">Upload files securely or open a saved document.</p></div><form id="document-form" class="mt-4 flex flex-col gap-3 rounded-lg border border-dashed border-slate-300 bg-slate-50 p-4 sm:flex-row sm:items-end"><label class="flex-1 text-xs font-bold text-slate-600">Choose file<input id="document-file" name="file" type="file" required class="mt-1.5 block min-h-10 w-full text-sm font-normal text-slate-700 file:mr-3 file:rounded-md file:border-0 file:bg-white file:px-3 file:py-2 file:text-sm file:font-semibold file:text-slate-700"></label><label class="text-xs font-bold text-slate-600 sm:w-44">Document type<select name="kind" class="mt-1.5 min-h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm font-normal text-slate-900"><option value="other">Other</option><option value="invoice">Invoice</option><option value="bill_of_lading">Bill of lading</option><option value="customs">Customs</option><option value="delivery">Delivery</option></select></label><button id="upload-submit" class="min-h-10 rounded-md bg-[#0a192f] px-4 text-sm font-bold text-white hover:bg-slate-700 disabled:opacity-50">Upload file</button></form><div id="upload-progress-wrap" class="mt-3 hidden"><div class="flex justify-between text-xs text-slate-500"><span id="upload-progress-label">Preparing upload…</span><span id="upload-progress-percent">0%</span></div><div class="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-200"><div id="upload-progress-bar" class="h-full w-0 rounded-full bg-amber-400 transition-all"></div></div></div><p id="document-message" class="mt-3 hidden text-sm" role="status"></p><h4 class="mt-5 text-sm font-bold text-slate-800">Uploaded files</h4><ul id="document-list" class="mt-2 divide-y divide-slate-100"></ul></section>
+              <section data-roles="admin,manager,clerk,clearing_agent" class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><div><h3 class="font-bold text-slate-900">Documents</h3><p class="mt-1 text-sm text-slate-500">Upload files securely or open a saved document.</p></div><form id="document-form" class="mt-4 flex flex-col gap-3 rounded-lg border border-dashed border-slate-300 bg-slate-50 p-4 sm:flex-row sm:items-end"><label class="flex-1 text-xs font-bold text-slate-600">Choose file<input id="document-file" name="file" type="file" required class="mt-1.5 block min-h-10 w-full text-sm font-normal text-slate-700 file:mr-3 file:rounded-md file:border-0 file:bg-white file:px-3 file:py-2 file:text-sm file:font-semibold file:text-slate-700"></label><label class="text-xs font-bold text-slate-600 sm:w-44">Document type<select name="kind" class="mt-1.5 min-h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm font-normal text-slate-900"><option value="other">Other</option><option value="invoice">Invoice</option><option value="bill_of_lading">Bill of lading</option><option value="customs">Customs</option><option value="delivery">Delivery</option></select></label><button id="upload-submit" class="min-h-10 rounded-md bg-[#0a192f] px-4 text-sm font-bold text-white hover:bg-slate-700 disabled:opacity-50">Upload file</button></form><div id="upload-progress-wrap" class="mt-3 hidden"><div class="flex justify-between text-xs text-slate-500"><span id="upload-progress-label">Preparing upload…</span><span id="upload-progress-percent">0%</span></div><div class="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-200"><div id="upload-progress-bar" class="h-full w-0 rounded-full bg-amber-400 transition-all"></div></div></div><p id="document-message" class="mt-3 hidden text-sm" role="status"></p><h4 class="mt-5 text-sm font-bold text-slate-800">Uploaded files</h4><ul id="document-list" class="mt-2 divide-y divide-slate-100"></ul></section>
               <p id="job-load-error" class="hidden rounded-lg bg-red-50 p-4 text-sm text-red-700" role="alert"></p>
             </div>
           </div>
@@ -227,7 +229,7 @@
     const loginError = document.getElementById('login-error');
     const loginButton = document.getElementById('login-button');
     const stageNames = ['Docs Received', 'Customs', 'Released', 'Dispatched', 'Delivered', 'Completed'];
-    const validRoles = ['admin', 'clearing_agent', 'accounts'];
+    const validRoles = ['admin', 'manager', 'clerk', 'accountant', 'clearing_agent', 'accounts'];
     const aiJobFields = [
       ['consignee', 'Consignee'], ['shipper', 'Shipper'], ['container_numbers', 'Container Numbers'],
       ['bl_number', 'Bill of Lading Number'], ['vessel', 'Vessel'], ['port_of_loading', 'Port of Loading'],
@@ -235,6 +237,9 @@
       ['gross_weight', 'Gross Weight'], ['invoice_value', 'Invoice Value'], ['currency', 'Currency']
     ];
     let dashboardJobs = [];
+    let dashboardQuotes = [];
+    let dashboardServices = [];
+    let dashboardUsers = [];
     let currentRole = null;
     let siteGallery = [];
     let activeMpesaCheckoutId = null;
@@ -332,19 +337,19 @@
         document.getElementById('jobs-all-message').textContent = message.textContent;
       }
 
-      if (currentRole === 'admin') try {
+      if (['admin', 'manager'].includes(currentRole)) try {
         const response = await fetch('/api/quotes', { headers: { Authorization: 'Bearer ' + token } });
         if (response.status === 401) { showLogin(); loginError.textContent = 'Your session has expired. Please sign in again.'; loginError.classList.remove('hidden'); return; }
         if (!response.ok) throw new Error('Quote requests could not be loaded.');
-        const quotes = await response.json();
-        document.getElementById('stat-leads').textContent = quotes.filter(quote => quote.status === 'new').length;
-        fillQuotesTable(quotes);
+        dashboardQuotes = await response.json();
+        document.getElementById('stat-leads').textContent = dashboardQuotes.filter(quote => quote.status === 'new').length;
+        fillQuotesTable(dashboardQuotes);
       } catch (error) {
         document.getElementById('stat-leads').textContent = '—';
         document.getElementById('quotes-message').textContent = error.message || 'Quote requests could not be loaded.';
       }
-      if (currentRole === 'admin') loadSiteSettings(token);
-      if (['admin', 'accounts'].includes(currentRole)) loadPayments(token);
+      if (currentRole === 'admin') { loadSiteSettings(token); loadAdminServices(token); loadAdminUsers(token); }
+      if (['admin', 'manager', 'accountant', 'accounts'].includes(currentRole)) loadPayments(token);
     }
 
     async function loadSiteSettings(token = localStorage.getItem(TOKEN_KEY)) {
@@ -354,7 +359,7 @@
         const data = await response.json().catch(() => ({}));
         if (!response.ok) throw new Error(data.error || 'Company profile could not be loaded.');
         const form = document.getElementById('site-settings-form');
-        ['company_name', 'tagline', 'mission', 'vision', 'address', 'email'].forEach(key => { form.elements[key].value = data[key] || ''; });
+        ['company_name', 'tagline', 'mission', 'vision', 'address', 'email', 'whatsapp', 'opening_hours'].forEach(key => { form.elements[key].value = data[key] || ''; });
         form.elements.phones.value = (data.phones || []).join('\n');
         siteGallery = Array.isArray(data.gallery) ? data.gallery : [];
         renderSiteGallery();
@@ -376,6 +381,65 @@
         remove.addEventListener('click', () => { siteGallery.splice(index, 1); renderSiteGallery(); });
         controls.append(label, remove); card.append(image, controls); gallery.appendChild(card);
       });
+    }
+
+    async function loadAdminServices(token = localStorage.getItem(TOKEN_KEY)) {
+      const message = document.getElementById('service-admin-message');
+      try {
+        const response = await fetch('/api/admin/services', { headers: { Authorization: 'Bearer ' + token } });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || 'The service catalogue could not be loaded.');
+        dashboardServices = data;
+        renderAdminServices();
+        if (dashboardQuotes.length) fillQuotesTable(dashboardQuotes);
+      } catch (error) { message.textContent = error.message || 'The service catalogue could not be loaded.'; }
+    }
+
+    function renderAdminServices() {
+      const list = document.getElementById('service-admin-list'); list.replaceChildren();
+      if (!dashboardServices.length) { const empty = document.createElement('p'); empty.className = 'text-sm text-slate-500'; empty.textContent = 'No services in the catalogue yet.'; list.appendChild(empty); return; }
+      dashboardServices.forEach(service => {
+        const card = document.createElement('article'); card.className = 'grid gap-3 rounded-lg border border-slate-200 p-3 sm:grid-cols-2 lg:grid-cols-6';
+        const control = (labelText, value, key, type = 'text', maxLength = 1000) => {
+          const label = document.createElement('label'); label.className = 'text-xs font-bold text-slate-600'; label.textContent = labelText;
+          const input = document.createElement(type === 'checkbox' ? 'input' : type === 'textarea' ? 'textarea' : 'input');
+          input.dataset.serviceField = key; input.dataset.serviceId = service.id; input.className = type === 'checkbox' ? 'ml-2 align-middle' : 'mt-1 block min-h-10 w-full rounded-md border border-slate-300 px-2 text-sm font-normal';
+          if (type === 'textarea') input.rows = 2; if (type === 'checkbox') input.type = 'checkbox'; if (type === 'number') { input.type = 'number'; input.min = '0'; input.step = key === 'sort_order' ? '1' : '0.01'; }
+          if (type === 'checkbox') input.checked = Boolean(value); else { input.value = value ?? ''; input.maxLength = maxLength; }
+          label.appendChild(input); return label;
+        };
+        card.append(control('Name', service.name, 'name', 'text', 120), control('Icon', service.icon, 'icon', 'text', 12), control('Standard fee (KES)', service.base_fee_kes, 'base_fee_kes', 'number'), control('Sort order', service.sort_order, 'sort_order', 'number'), control('Description', service.description, 'description', 'textarea'), control('Shown publicly', service.active, 'active', 'checkbox'));
+        const actions = document.createElement('div'); actions.className = 'flex gap-2 sm:col-span-2 lg:col-span-6';
+        const save = document.createElement('button'); save.type = 'button'; save.dataset.serviceSave = service.id; save.className = 'rounded-md bg-[#0a192f] px-3 py-2 text-xs font-bold text-white hover:bg-slate-700'; save.textContent = 'Save service'; actions.appendChild(save);
+        if (service.active) { const archive = document.createElement('button'); archive.type = 'button'; archive.dataset.serviceArchive = service.id; archive.className = 'rounded-md border border-red-200 px-3 py-2 text-xs font-bold text-red-700 hover:bg-red-50'; archive.textContent = 'Remove from public site'; actions.appendChild(archive); }
+        card.appendChild(actions); list.appendChild(card);
+      });
+    }
+
+    async function loadAdminUsers(token = localStorage.getItem(TOKEN_KEY)) {
+      const message = document.getElementById('users-admin-message');
+      try {
+        const response = await fetch('/api/admin/users', { headers: { Authorization: 'Bearer ' + token } });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || 'Staff accounts could not be loaded.');
+        dashboardUsers = data; renderAdminUsers();
+      } catch (error) { message.textContent = error.message || 'Staff accounts could not be loaded.'; }
+    }
+
+    function renderAdminUsers() {
+      const list = document.getElementById('users-admin-list'); list.replaceChildren();
+      dashboardUsers.forEach(user => {
+        const card = document.createElement('article'); card.className = 'grid gap-3 rounded-lg border border-slate-200 p-4 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_auto_auto] lg:items-center';
+        const person = document.createElement('div'); const name = document.createElement('p'); name.className = 'font-bold text-slate-900'; name.textContent = user.name;
+        const email = document.createElement('p'); email.className = 'text-sm text-slate-500'; email.textContent = user.email;
+        const phone = document.createElement('p'); phone.className = 'text-xs text-slate-500'; phone.textContent = user.phone || 'No phone on file'; person.append(name, email, phone);
+        const roleLabel = document.createElement('label'); roleLabel.className = 'text-xs font-bold text-slate-600'; roleLabel.textContent = 'Role'; const role = document.createElement('select'); role.dataset.userRole = user.id; role.className = 'mt-1 min-h-10 w-full rounded-md border border-slate-300 bg-white px-2 text-sm';
+        [['manager','Manager'],['clerk','Clerk'],['accountant','Accountant'],['clearing_agent','Clearing agent (legacy)'],['accounts','Accounts (legacy)'],['admin','Admin']].forEach(([value,label]) => { const option = document.createElement('option'); option.value=value; option.textContent=label; option.selected=user.role===value; role.appendChild(option); }); role.disabled = Boolean(user.is_self); roleLabel.appendChild(role);
+        const status = document.createElement('label'); status.className = 'flex min-h-10 items-center gap-2 text-sm font-semibold text-slate-700'; const active = document.createElement('input'); active.type='checkbox'; active.checked=Boolean(user.active); active.dataset.userActive=user.id; active.disabled=Boolean(user.is_self); status.append(active, document.createTextNode(user.active ? 'Active' : 'Disabled'));
+        const save = document.createElement('button'); save.type='button'; save.dataset.userSave=user.id; save.disabled=Boolean(user.is_self); save.className='rounded-md border border-slate-300 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-50'; save.textContent=user.is_self?'Current account':'Save access';
+        card.append(person, roleLabel, status, save); list.appendChild(card);
+      });
+      if (!dashboardUsers.length) { const empty=document.createElement('p'); empty.className='text-sm text-slate-500'; empty.textContent='No staff accounts found.'; list.appendChild(empty); }
     }
 
     async function loadPayments(token = localStorage.getItem(TOKEN_KEY)) {
@@ -453,7 +517,7 @@
         row.dataset.jobOpen = job.id;
         row.className = `cursor-pointer ${alert === 'overdue' ? 'bg-red-50 hover:bg-red-100' : alert === 'due-soon' ? 'bg-yellow-50 hover:bg-yellow-100' : 'hover:bg-slate-50'}`;
         const values = [job.job_no, job.client_name, job.cargo, stageFor(job), formatDeadline(job.free_days_end)];
-        if (currentRole !== 'clearing_agent') values.push(formatMoney((Number(job.fee_kes) || 0) + (Number(job.duty_kes) || 0)));
+        if (!['clearing_agent', 'clerk'].includes(currentRole)) values.push(formatMoney((Number(job.fee_kes) || 0) + (Number(job.duty_kes) || 0)));
         values.forEach((value, index) => {
           const cell = document.createElement('td');
           cell.className = `px-3 py-4 ${index === 0 ? 'font-bold text-slate-900' : 'text-slate-700'} ${index === 4 && alert ? (alert === 'overdue' ? 'font-semibold text-red-700' : 'font-semibold text-amber-800') : ''}`;
@@ -481,7 +545,7 @@
         const cargo = document.createElement('p'); cargo.className = 'mt-4 text-sm leading-5 text-slate-700'; cargo.textContent = job.cargo || '—'; card.appendChild(cargo);
         const meta = document.createElement('div'); meta.className = 'mt-4 grid grid-cols-2 gap-3 border-t border-slate-200/70 pt-3 text-xs';
         const metaFields = [['Free Days End', formatDeadline(job.free_days_end)]];
-        if (currentRole !== 'clearing_agent') metaFields.push(['Total Fee', formatMoney((Number(job.fee_kes) || 0) + (Number(job.duty_kes) || 0))]);
+        if (!['clearing_agent', 'clerk'].includes(currentRole)) metaFields.push(['Total Fee', formatMoney((Number(job.fee_kes) || 0) + (Number(job.duty_kes) || 0))]);
         metaFields.forEach(([label, value]) => {
           const cell = document.createElement('div'); const key = document.createElement('p'); key.className = 'text-slate-500'; key.textContent = label;
           const val = document.createElement('p'); val.className = `mt-1 font-bold ${label === 'Free Days End' && alert === 'overdue' ? 'text-red-700' : label === 'Free Days End' && alert === 'due-soon' ? 'text-amber-800' : 'text-slate-800'}`; val.textContent = value;
@@ -727,16 +791,28 @@
       body.replaceChildren();
       quotes.forEach(quote => {
         const row = document.createElement('tr');
-        [quote.name, quote.phone, quote.service, quote.details, quote.status].forEach(value => {
-          const cell = document.createElement('td');
-          cell.className = 'max-w-xs px-3 py-4 text-slate-700';
-          cell.textContent = value || '—';
-          row.appendChild(cell);
-        });
+        const cell = (className = 'px-3 py-4 align-top text-slate-700') => { const result = document.createElement('td'); result.className = className; row.appendChild(result); return result; };
+        cell().textContent = new Date(quote.created_at).toLocaleDateString();
+        const contact = cell(); const contactName = document.createElement('p'); contactName.className = 'font-bold text-slate-900'; contactName.textContent = quote.company_name || quote.name; contact.appendChild(contactName);
+        [quote.name, quote.phone, quote.email].filter(Boolean).forEach(value => { const line = document.createElement('p'); line.className = 'mt-1 text-xs'; line.textContent = value; contact.appendChild(line); });
+        const brief = cell('max-w-sm px-3 py-4 align-top text-slate-700');
+        [quote.service, quote.route, quote.weight_or_size, quote.incoterm, quote.cargo_ready_date].filter(Boolean).forEach(value => { const tag = document.createElement('span'); tag.className = 'mr-1 inline-block rounded bg-slate-100 px-2 py-1 text-xs font-semibold'; tag.textContent = value; brief.appendChild(tag); });
+        const details = document.createElement('p'); details.className = 'mt-2 whitespace-pre-wrap text-sm'; details.textContent = quote.details || '—'; brief.appendChild(details);
+        const statusCell = cell(); const status = document.createElement('select'); status.dataset.quoteStatus = quote.id; status.className = 'min-h-10 rounded-md border border-slate-300 bg-white px-2 text-sm';
+        const transitions = { new: ['new', 'contacted', 'lost'], contacted: ['contacted', 'quoted', 'lost'], quoted: ['quoted', 'accepted', 'lost'], accepted: ['accepted'], lost: ['lost'], converted: ['converted'] };
+        (transitions[quote.status] || [quote.status]).forEach(value => { const option = document.createElement('option'); option.value = value; option.textContent = value.charAt(0).toUpperCase() + value.slice(1); option.selected = value === quote.status; status.appendChild(option); });
+        statusCell.appendChild(status);
+        const standardRate = dashboardServices.find(service => service.active && service.name.toLowerCase() === String(quote.service || '').toLowerCase())?.base_fee_kes;
+        const feeCell = cell(); const fee = document.createElement('input'); fee.type = 'number'; fee.min = '0'; fee.step = '0.01'; fee.value = quote.quoted_fee_kes ?? (standardRate || ''); fee.placeholder = 'Amount'; fee.dataset.quoteFee = quote.id; fee.className = 'min-h-10 w-28 rounded-md border border-slate-300 px-2 text-sm'; feeCell.appendChild(fee);
+        const lostCell = cell(); const reason = document.createElement('input'); reason.maxLength = 300; reason.value = quote.lost_reason || ''; reason.placeholder = 'Required if lost'; reason.dataset.quoteLostReason = quote.id; reason.className = 'min-h-10 w-36 rounded-md border border-slate-300 px-2 text-sm'; lostCell.appendChild(reason);
+        const actionCell = cell('px-3 py-4 align-top');
+        if (quote.status === 'accepted') { const convert = document.createElement('button'); convert.type = 'button'; convert.dataset.quoteConvert = quote.id; convert.className = 'rounded-md bg-yellow-400 px-3 py-2 text-xs font-extrabold text-[#0a192f] hover:bg-yellow-300'; convert.textContent = 'Convert to job'; actionCell.appendChild(convert); }
+        else if (quote.status === 'converted' && quote.converted_job_id) { const open = document.createElement('button'); open.type = 'button'; open.dataset.jobOpen = quote.converted_job_id; open.className = 'font-bold text-amber-700 hover:underline'; open.textContent = 'Open job'; actionCell.appendChild(open); }
+        if (quote.status !== 'converted' && quote.status !== 'lost') { const save = document.createElement('button'); save.type = 'button'; save.dataset.quoteSave = quote.id; save.className = 'mt-2 block rounded-md border border-slate-300 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50'; save.textContent = 'Save stage'; actionCell.appendChild(save); }
         body.appendChild(row);
       });
       table.classList.toggle('hidden', !quotes.length);
-      message.textContent = quotes.length ? `${quotes.length} quote request${quotes.length === 1 ? '' : 's'}` : 'No quote requests yet.';
+      message.textContent = quotes.length ? `${quotes.length} quote request${quotes.length === 1 ? '' : 's'} · ${quotes.filter(quote => quote.status === 'new').length} new` : 'No quote requests yet. New requests from the public form will appear here.';
     }
 
     function selectView(view) {
@@ -1187,6 +1263,106 @@
         renderSiteGallery(); message.textContent = 'Upload complete. Add descriptions if needed, then save public settings to publish.';
       } catch (error) { message.textContent = error.message || 'Photo upload failed.'; }
       finally { input.disabled = false; input.value = ''; }
+    });
+
+    document.getElementById('quotes-body').addEventListener('click', async event => {
+      const saveButton = event.target.closest('[data-quote-save]');
+      const convertButton = event.target.closest('[data-quote-convert]');
+      const action = saveButton || convertButton;
+      if (!action) return;
+      const quoteId = action.dataset.quoteSave || action.dataset.quoteConvert;
+      action.disabled = true;
+      try {
+        if (saveButton) {
+          const status = document.querySelector(`[data-quote-status="${quoteId}"]`).value;
+          const fee = document.querySelector(`[data-quote-fee="${quoteId}"]`).value;
+          const lostReason = document.querySelector(`[data-quote-lost-reason="${quoteId}"]`).value;
+          const response = await fetch('/api/quotes/' + encodeURIComponent(quoteId), { method: 'PATCH', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + localStorage.getItem(TOKEN_KEY) }, body: JSON.stringify({ status, quoted_fee_kes: fee, lost_reason: lostReason }) });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(data.error || 'The quote could not be updated.');
+          dashboardQuotes = dashboardQuotes.map(quote => quote.id === quoteId ? data : quote);
+          fillQuotesTable(dashboardQuotes);
+          document.getElementById('stat-leads').textContent = dashboardQuotes.filter(quote => quote.status === 'new').length;
+        } else {
+          action.textContent = 'Creating job…';
+          const response = await fetch('/api/quotes/' + encodeURIComponent(quoteId) + '/convert', { method: 'POST', headers: { Authorization: 'Bearer ' + localStorage.getItem(TOKEN_KEY) } });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(data.error || 'The job could not be created from this quote.');
+          const job = { ...data.job, stage: Number(data.job.stage) || 0, fee_kes: Number(data.job.fee_kes) || 0, duty_kes: 0, paid_kes: 0, payment_status: 'unpaid', payments: [], documents: [] };
+          dashboardJobs = [job, ...dashboardJobs.filter(item => item.id !== job.id)];
+          document.getElementById('stat-jobs').textContent = dashboardJobs.length;
+          document.getElementById('stat-active').textContent = dashboardJobs.filter(item => Number(item.stage) < 5).length;
+          fillJobsTable('jobs-body', dashboardJobs.slice(0, 6)); document.getElementById('jobs-table').classList.toggle('hidden', !dashboardJobs.length); renderJobRecords();
+          dashboardQuotes = dashboardQuotes.map(quote => quote.id === quoteId ? { ...quote, status: 'converted', converted_job_id: job.id } : quote);
+          fillQuotesTable(dashboardQuotes);
+        }
+      } catch (error) {
+        action.disabled = false;
+        action.textContent = saveButton ? 'Save stage' : 'Convert to job';
+        document.getElementById('quotes-message').textContent = error.message || 'The quote action could not be completed.';
+      }
+    });
+
+    document.getElementById('add-service-button').addEventListener('click', async event => {
+      const button = event.currentTarget, message = document.getElementById('service-admin-message');
+      const data = { name: document.getElementById('new-service-name').value.trim(), icon: document.getElementById('new-service-icon').value.trim(), base_fee_kes: Number(document.getElementById('new-service-fee').value), sort_order: Number(document.getElementById('new-service-order').value), description: document.getElementById('new-service-description').value.trim() };
+      button.disabled = true;
+      try {
+        const response = await fetch('/api/admin/services', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + localStorage.getItem(TOKEN_KEY) }, body: JSON.stringify(data) });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || 'The service could not be added.');
+        dashboardServices.push(result); dashboardServices.sort((a, b) => a.sort_order - b.sort_order || a.name.localeCompare(b.name)); renderAdminServices();
+        document.getElementById('new-service-name').value = ''; document.getElementById('new-service-description').value = '';
+        message.textContent = 'Service added. It is now available on the public website and quote form.';
+      } catch (error) { message.textContent = error.message || 'The service could not be added.'; }
+      finally { button.disabled = false; }
+    });
+    document.getElementById('service-admin-list').addEventListener('click', async event => {
+      const saveButton = event.target.closest('[data-service-save]'), archiveButton = event.target.closest('[data-service-archive]');
+      const button = saveButton || archiveButton; if (!button) return;
+      const id = button.dataset.serviceSave || button.dataset.serviceArchive;
+      if (archiveButton && !window.confirm('Remove this service from the public website and quote form?')) return;
+      button.disabled = true; const message = document.getElementById('service-admin-message');
+      try {
+        if (saveButton) {
+          const fields = [...document.querySelectorAll(`[data-service-id="${id}"]`)];
+          const data = Object.fromEntries(fields.map(field => [field.dataset.serviceField, field.type === 'checkbox' ? field.checked : field.type === 'number' ? Number(field.value) : field.value.trim()]));
+          const response = await fetch('/api/admin/services/' + encodeURIComponent(id), { method: 'PATCH', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + localStorage.getItem(TOKEN_KEY) }, body: JSON.stringify(data) });
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(result.error || 'The service could not be saved.');
+          dashboardServices = dashboardServices.map(service => service.id === id ? result : service); renderAdminServices();
+          message.textContent = 'Service saved. Changes will appear on the public website.';
+        } else {
+          const response = await fetch('/api/admin/services/' + encodeURIComponent(id), { method: 'DELETE', headers: { Authorization: 'Bearer ' + localStorage.getItem(TOKEN_KEY) } });
+          const result = await response.json().catch(() => ({})); if (!response.ok) throw new Error(result.error || 'The service could not be archived.');
+          dashboardServices = dashboardServices.map(service => service.id === id ? { ...service, active: false } : service); renderAdminServices();
+          message.textContent = 'Service removed from the public site. Its existing quote history is retained.';
+        }
+      } catch (error) { message.textContent = error.message || 'The service action could not be completed.'; button.disabled = false; }
+    });
+    document.getElementById('add-user-button').addEventListener('click', async event => {
+      const button = event.currentTarget, message = document.getElementById('users-admin-message');
+      const data = { name: document.getElementById('new-user-name').value.trim(), email: document.getElementById('new-user-email').value.trim(), phone: document.getElementById('new-user-phone').value.trim(), role: document.getElementById('new-user-role').value, password: document.getElementById('new-user-password').value };
+      button.disabled = true;
+      try {
+        const response = await fetch('/api/admin/users', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + localStorage.getItem(TOKEN_KEY) }, body: JSON.stringify(data) });
+        const result = await response.json().catch(() => ({})); if (!response.ok) throw new Error(result.error || 'Staff account could not be created.');
+        document.getElementById('new-user-name').value = ''; document.getElementById('new-user-email').value = ''; document.getElementById('new-user-phone').value = ''; document.getElementById('new-user-password').value = '';
+        dashboardUsers.push(result); renderAdminUsers(); message.textContent = 'Staff account created. Share the initial sign-in details securely.';
+      } catch (error) { message.textContent = error.message || 'Staff account could not be created.'; }
+      finally { button.disabled = false; }
+    });
+    document.getElementById('users-admin-list').addEventListener('click', async event => {
+      const button = event.target.closest('[data-user-save]'); if (!button) return;
+      const id = button.dataset.userSave, message = document.getElementById('users-admin-message'); button.disabled = true;
+      try {
+        const role = document.querySelector(`[data-user-role="${id}"]`).value;
+        const active = document.querySelector(`[data-user-active="${id}"]`).checked;
+        const response = await fetch('/api/admin/users/' + encodeURIComponent(id), { method: 'PATCH', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + localStorage.getItem(TOKEN_KEY) }, body: JSON.stringify({ role, active }) });
+        const result = await response.json().catch(() => ({})); if (!response.ok) throw new Error(result.error || 'Staff access could not be updated.');
+        dashboardUsers = dashboardUsers.map(user => user.id === id ? { ...user, ...result } : user); renderAdminUsers();
+        message.textContent = active ? 'Staff role and access saved.' : 'Account disabled. Access is blocked immediately; the account and its history remain.';
+      } catch (error) { message.textContent = error.message || 'Staff access could not be updated.'; button.disabled = false; }
     });
 
     document.getElementById('logout-button').addEventListener('click', showLogin);
