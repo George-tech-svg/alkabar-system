@@ -15,6 +15,8 @@ Status: written but not yet run against live services. Test every endpoint once 
 
 For Vercel, make sure the Production `DATABASE_URL` points to the Neon database where you ran `schema.sql`. If admin setup reports a missing database schema, run the full `schema.sql` in that connected Neon database and retry registration.
 
+To recover an existing admin account, temporarily set a long random `ADMIN_RECOVERY_TOKEN` in the hosting environment and redeploy. Open `/admin.html?register=1`, choose **Recover existing admin account**, and submit the token, the existing admin email, and a new password (12+ characters). Remove `ADMIN_RECOVERY_TOKEN` from the hosting environment and redeploy as soon as recovery succeeds; the recovery form is unavailable when the variable is unset.
+
 ## Staff roles
 The seeded account is an `admin`. Assign each additional staff account one of `clearing_agent` or `accounts` in Neon after creating the user:
 `update users set role='clearing_agent' where email=lower('staff@example.com');`

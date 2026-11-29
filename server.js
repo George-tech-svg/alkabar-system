@@ -163,7 +163,7 @@ app.post("/api/login", rate({ windowMs: 15 * 60e3, max: 10 }), wrap(async (q, s)
 // Initial admin setup is available only until the first admin account is created.
 app.get("/api/admin-registration-status", rate({ windowMs: 60e3, max: 30 }), wrap(async (q, s) => {
   const result = await db.query("select exists(select 1 from users where role='admin') as registered");
-  s.json({ available: !result.rows[0].registered });
+  s.json({ available: !result.rows[0].registered, recoveryAvailable: Boolean(process.env.ADMIN_RECOVERY_TOKEN) });
 }));
 app.post("/api/register-admin", rate({ windowMs: 60 * 60e3, max: 5 }), wrap(async (q, s) => {
   const body = q.body || {};
@@ -191,6 +191,43 @@ app.post("/api/register-admin", rate({ windowMs: 60 * 60e3, max: 5 }), wrap(asyn
   } catch (error) {
     await client.query("rollback");
     if (error.code === "23505") return s.status(409).json({ error: "An account with this email already exists." });
+    throw error;
+  } finally { client.release(); }
+}));
+
+// Admin account recovery is enabled only while a private recovery token is configured.
+app.post("/api/recover-admin", rate({ windowMs: 60 * 60e3, max: 5 }), wrap(async (q, s) => {
+  const body = q.body || {};
+  const expectedToken = process.env.ADMIN_RECOVERY_TOKEN || "";
+  const suppliedToken = String(body.recovery_token || "");
+  const expected = Buffer.from(expectedToken);
+  const supplied = Buffer.from(suppliedToken);
+  if (!expected.length || expected.length !== supplied.length || !crypto.timingSafeEqual(expected, supplied)) {
+    return s.status(401).json({ error: "Invalid recovery code." });
+  }
+
+  const name = String(body.name || "").trim().slice(0, 100);
+  const email = String(body.email || "").trim().toLowerCase().slice(0, 254);
+  const password = String(body.password || "");
+  if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 12 || password.length > 200) {
+    return s.status(400).json({ error: "Enter a valid name and email, and a password between 12 and 200 characters." });
+  }
+
+  const passwordHash = await bcrypt.hash(password, 12);
+  const client = await db.connect();
+  try {
+    await client.query("begin");
+    await client.query("select pg_advisory_xact_lock(90273451)");
+    const updated = await client.query("update users set name=$2,password_hash=$3,active=true where email=$1 and role='admin' returning id,name,role", [email, name, passwordHash]);
+    if (!updated.rowCount) {
+      await client.query("rollback");
+      return s.status(404).json({ error: "No admin account exists for that email." });
+    }
+    const user = updated.rows[0];
+    await client.query("commit");
+    s.json({ token: jwt.sign({ id: user.id, role: user.role, name: user.name }, process.env.JWT_SECRET, { expiresIn: "12h" }), user: { name: user.name, role: user.role } });
+  } catch (error) {
+    await client.query("rollback");
     throw error;
   } finally { client.release(); }
 }));
