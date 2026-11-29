@@ -275,6 +275,7 @@
     function showLogin() {
       localStorage.removeItem(TOKEN_KEY);
       localStorage.removeItem(USER_KEY);
+      document.getElementById('password').value = '';
       dashboardView.classList.add('hidden');
       registerView.classList.add('hidden');
       loginView.classList.remove('hidden');
@@ -1175,6 +1176,7 @@
       } catch {
         loginError.textContent = 'Invalid email or password.';
         loginError.classList.remove('hidden');
+        document.getElementById('password').value = '';
         loginCard.classList.remove('shake');
         void loginCard.offsetWidth;
         loginCard.classList.add('shake');
@@ -1232,7 +1234,8 @@
 
     document.getElementById('admin-recovery-form').addEventListener('submit', async event => {
       event.preventDefault();
-      const form = new FormData(event.currentTarget);
+      const recoveryForm = event.currentTarget;
+      const form = new FormData(recoveryForm);
       const message = document.getElementById('admin-recovery-message');
       const button = document.getElementById('admin-recovery-submit');
       message.classList.add('hidden');
@@ -1250,10 +1253,13 @@
           body: JSON.stringify({ recovery_token: form.get('recovery_token'), name: form.get('name'), email: form.get('email'), password: form.get('password') })
         });
         const data = await response.json().catch(() => ({}));
-        if (!response.ok || !data.token) throw new Error(data.error || 'Admin recovery could not be completed.');
-        localStorage.setItem(TOKEN_KEY, data.token);
-        localStorage.setItem(USER_KEY, JSON.stringify(data.user || {}));
-        await loadDashboard(data.token, data.user);
+        if (!response.ok || !data.recovered) throw new Error(data.error || 'Admin recovery could not be completed.');
+        const recoveredEmail = String(form.get('email') || '').trim();
+        recoveryForm.reset();
+        showLogin();
+        document.getElementById('email').value = recoveredEmail;
+        loginError.textContent = 'Password reset. Sign in with your new password.';
+        loginError.classList.remove('hidden');
       } catch (error) {
         message.textContent = error.message || 'Admin recovery could not be completed.';
         message.classList.remove('hidden');

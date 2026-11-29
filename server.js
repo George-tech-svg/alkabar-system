@@ -225,7 +225,7 @@ app.post("/api/recover-admin", rate({ windowMs: 60 * 60e3, max: 5 }), wrap(async
     }
     const user = updated.rows[0];
     await client.query("commit");
-    s.json({ token: jwt.sign({ id: user.id, role: user.role, name: user.name }, process.env.JWT_SECRET, { expiresIn: "12h" }), user: { name: user.name, role: user.role } });
+    s.json({ recovered: true });
   } catch (error) {
     await client.query("rollback");
     throw error;
