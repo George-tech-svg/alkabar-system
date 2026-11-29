@@ -153,7 +153,8 @@ app.patch("/api/admin/users/:id", auth("admin"), wrap(async (q, s) => {
 // ---- Sign in
 app.post("/api/login", rate({ windowMs: 15 * 60e3, max: 10 }), wrap(async (q, s) => {
   const { email, password } = q.body || {};
-  const u = (await db.query("select * from users where email=lower($1)", [String(email || "")])).rows[0];
+  const normalizedEmail = String(email || "").trim().toLowerCase();
+  const u = (await db.query("select * from users where email=$1", [normalizedEmail])).rows[0];
   if (!u || !u.active || !(await bcrypt.compare(String(password || ""), u.password_hash))) return s.status(401).json({ error: "Wrong email or password." });
   await db.query("update users set last_seen_at=now() where id=$1", [u.id]);
   s.json({ token: jwt.sign({ id: u.id, role: u.role, name: u.name }, process.env.JWT_SECRET, { expiresIn: "12h" }), user: { name: u.name, role: u.role } });
